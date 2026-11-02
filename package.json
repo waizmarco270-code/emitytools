@@ -1,0 +1,22 @@
+{
+  "name": "emitytools-workspace",
+  "version": "1.0.0",
+  "description": "EmityTools — Powerful tools. Simpler workflows. An EmityGate product.",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "server:dev": "npm --prefix server run dev"
+  },
+  "keywords": [
+    "emitytools",
+    "productivity",
+    "saas",
+    "waizmarco",
+    "emitygate",
+    "tools"
+  ],
+  "author": "WaizMarco",
+  "license": "UNLICENSED"
+}

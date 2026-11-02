@@ -1,0 +1,36 @@
+# EmityTools
+> Powerful tools. Simpler workflows.
+
+EmityTools is an online tools and productivity SaaS platform providing practical, privacy-conscious digital utilities for students, professionals, creators, freelancers, and businesses.
+
+## Organization & Origin
+- Product: EmityTools (https://emitytools.com)
+- Parent Brand: EmityGate
+- Founder & Creator: WaizMarco
+- Attribution: An EmityGate product. Founded and created by WaizMarco.
+
+## Product Architecture & Core Capabilities
+EmityTools processes files primarily on the client-side within the user's browser, prioritizing performance and user privacy without unnecessary server uploads.
+
+### Launch Tools (10 Functional Modules)
+1. PDF Toolkit (/tools/pdf-toolkit): Merge, split, extract, rotate, and reorder PDF pages.
+2. PDF Compressor (/tools/pdf-compressor): Client-side PDF compression with customizable compression levels.
+3. Image Optimizer (/tools/image-optimizer): Compress and resize images with real-time size comparison.
+4. Image Converter (/tools/image-converter): Format conversion across JPG, PNG, and WebP.
+5. QR Generator (/tools/qr-generator): Generate customizable QR codes for URLs, WiFi, contact info, email, and phone.
+6. Invoice Generator (/tools/invoice-generator): Generate professional itemized invoices with tax, discount, INR/currency support, and PDF export.
+7. GST Calculator (/tools/gst-calculator): Accurate GST-inclusive and exclusive calculations, CGST/SGST/IGST breakdown.
+8. EMI Calculator (/tools/emi-calculator): Monthly installment calculation, total interest, and interactive amortization schedule.
+9. Percentage Calculator (/tools/percentage-calculator): Percentage of values, increase/decrease, percentage difference, and discount computations.
+10. Text Toolkit (/tools/text-toolkit): Word count, character count, case transformations, space/line cleaning, and instant copy.
+
+## Key Links
+- Home: https://emitytools.com/
+- All Tools: https://emitytools.com/tools
+- About Us: https://emitytools.com/about
+- Founder Profile: https://emitytools.com/founder
+- Pricing: https://emitytools.com/pricing
+- FAQ: https://emitytools.com/faq
+- Contact: https://emitytools.com/contact
+- Privacy Policy: https://emitytools.com/privacy
+- Terms of Service: https://emitytools.com/terms
