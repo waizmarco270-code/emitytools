@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import {
   Layers,
   Minimize2,
@@ -176,7 +176,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({
 
       {/* Invisible link overlay covering entire card for clean accessible navigation */}
       <Link
-        to={`/tools/${tool.slug}`}
+        href={`/tools/${tool.slug}`}
         aria-label={`Open ${tool.name}`}
         className="absolute inset-0 z-10 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]"
       />

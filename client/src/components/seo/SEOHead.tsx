@@ -1,5 +1,6 @@
-import React from 'react';
-import { Helmet } from 'react-helmet-async';
+'use client';
+
+import React, { useEffect } from 'react';
 import { BreadcrumbItem } from '../../types';
 
 interface SEOHeadProps {
@@ -24,6 +25,10 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     ? `${title} — EmityTools`
     : 'EmityTools — Powerful tools. Simpler workflows.';
   const currentUrl = canonical ? `${siteUrl}${canonical}` : siteUrl;
+
+  useEffect(() => {
+    document.title = pageTitle;
+  }, [pageTitle]);
 
   // Base Schema: Organization + WebSite + Person
   const baseSchemas: Array<Record<string, unknown>> = [
@@ -103,7 +108,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     : baseSchemas;
 
   return (
-    <Helmet>
+    <>
       <title>{pageTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={currentUrl} />
@@ -122,11 +127,12 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 
       {/* Structured Data JSON-LD */}
       {allSchemas.map((schema, index) => (
-        <script key={index} type="application/ld+json">
-          {JSON.stringify(schema)}
-        </script>
+        <script
+          key={index}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
       ))}
-    </Helmet>
+    </>
   );
 };
-

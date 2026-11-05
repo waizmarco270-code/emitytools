@@ -26,17 +26,16 @@ export default {
       },
       fontFamily: {
         sans: [
+          'var(--font-inter)',
           'Inter',
           '-apple-system',
           'BlinkMacSystemFont',
           'Segoe UI',
           'Roboto',
-          'Oxygen',
-          'Ubuntu',
-          'Cantarell',
           'sans-serif'
         ],
         mono: [
+          'var(--font-mono)',
           'JetBrains Mono',
           'SFMono-Regular',
           'Menlo',

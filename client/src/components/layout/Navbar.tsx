@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Search, Menu, X, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Button } from '../common/Button';
 import { cn } from '../../utils/cn';
@@ -10,7 +13,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname() || '/';
 
   const navLinks = [
     { label: 'Home', href: '/' },
@@ -21,8 +24,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
   ];
 
   const isActive = (path: string) => {
-    if (path === '/') return location.pathname === '/';
-    return location.pathname.startsWith(path);
+    if (path === '/') return pathname === '/';
+    return pathname.startsWith(path);
   };
 
   return (
@@ -30,7 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
       <div className="max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 sm:h-18 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link
-          to="/"
+          href="/"
           className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg p-1"
           aria-label="EmityTools Home"
         >
@@ -57,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             return (
               <Link
                 key={link.href}
-                to={link.href}
+                href={link.href}
                 className={cn(
                   'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200',
                   active
@@ -89,12 +92,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
 
           {/* Desktop Auth CTAs */}
           <div className="hidden sm:flex items-center gap-2">
-            <Link to="/login">
+            <Link href="/login">
               <Button variant="ghost" size="sm">
                 Login
               </Button>
             </Link>
-            <Link to="/signup">
+            <Link href="/signup">
               <Button variant="primary" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
                 Get Started
               </Button>
@@ -120,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                to={link.href}
+                href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={cn(
                   'px-4 py-2.5 rounded-xl text-sm font-medium transition-colors',
@@ -135,12 +138,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
           </nav>
 
           <div className="pt-4 border-t border-border flex flex-col gap-2">
-            <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
+            <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
               <Button variant="outline" size="md" className="w-full">
                 Login
               </Button>
             </Link>
-            <Link to="/signup" onClick={() => setMobileMenuOpen(false)}>
+            <Link href="/signup" onClick={() => setMobileMenuOpen(false)}>
               <Button variant="primary" size="md" className="w-full">
                 Get Started
               </Button>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
 import { BreadcrumbItem } from '../../types';
 
@@ -11,7 +11,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
   return (
     <nav aria-label="Breadcrumb" className="flex items-center space-x-1.5 text-xs text-text-muted mb-6 overflow-x-auto whitespace-nowrap py-1">
       <Link
-        to="/"
+        href="/"
         className="flex items-center gap-1 hover:text-text-primary transition-colors focus:outline-none"
         aria-label="Home"
       >
@@ -29,7 +29,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
               </span>
             ) : (
               <Link
-                to={item.href}
+                href={item.href}
                 className="hover:text-text-primary transition-colors truncate max-w-[150px] focus:outline-none"
               >
                 {item.label}

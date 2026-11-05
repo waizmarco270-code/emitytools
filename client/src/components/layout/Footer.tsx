@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ShieldCheck, ArrowUpRight } from 'lucide-react';
 
 export const Footer: React.FC = () => {
@@ -12,7 +12,7 @@ export const Footer: React.FC = () => {
           {/* Brand info (2 columns on large screens) */}
           <div className="lg:col-span-2 flex flex-col justify-between">
             <div>
-              <Link to="/" className="inline-flex items-center gap-2.5 mb-4 group">
+              <Link href="/" className="inline-flex items-center gap-2.5 mb-4 group">
                 <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-black font-bold tracking-tighter text-sm">
                   ET
                 </div>
@@ -46,32 +46,32 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link to="/tools" className="hover:text-white transition-colors">
+                <Link href="/tools" className="hover:text-white transition-colors">
                   Explore Tools
                 </Link>
               </li>
               <li>
-                <Link to="/pricing" className="hover:text-white transition-colors">
+                <Link href="/pricing" className="hover:text-white transition-colors">
                   Pricing & Plans
                 </Link>
               </li>
               <li>
-                <Link to="/dashboard" className="hover:text-white transition-colors">
+                <Link href="/dashboard" className="hover:text-white transition-colors">
                   User Dashboard
                 </Link>
               </li>
               <li>
-                <Link to="/tools/pdf-toolkit" className="hover:text-white transition-colors">
+                <Link href="/tools/pdf-toolkit" className="hover:text-white transition-colors">
                   PDF Toolkit
                 </Link>
               </li>
               <li>
-                <Link to="/tools/invoice-generator" className="hover:text-white transition-colors">
+                <Link href="/tools/invoice-generator" className="hover:text-white transition-colors">
                   Invoice Generator
                 </Link>
               </li>
               <li>
-                <Link to="/tools/gst-calculator" className="hover:text-white transition-colors">
+                <Link href="/tools/gst-calculator" className="hover:text-white transition-colors">
                   GST Calculator
                 </Link>
               </li>
@@ -85,18 +85,18 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link to="/about" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-white transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/founder" className="hover:text-white transition-colors flex items-center gap-1">
+                <Link href="/founder" className="hover:text-white transition-colors flex items-center gap-1">
                   <span>Founder Profile</span>
                   <ArrowUpRight className="w-3 h-3 text-text-muted" />
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-white transition-colors">
+                <Link href="/contact" className="hover:text-white transition-colors">
                   Contact Us
                 </Link>
               </li>
@@ -121,32 +121,32 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link to="/faq" className="hover:text-white transition-colors">
+                <Link href="/faq" className="hover:text-white transition-colors">
                   Frequently Asked Questions
                 </Link>
               </li>
               <li>
-                <Link to="/privacy" className="hover:text-white transition-colors">
+                <Link href="/privacy" className="hover:text-white transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link to="/terms" className="hover:text-white transition-colors">
+                <Link href="/terms" className="hover:text-white transition-colors">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link to="/cookies" className="hover:text-white transition-colors">
+                <Link href="/cookies" className="hover:text-white transition-colors">
                   Cookie Policy
                 </Link>
               </li>
               <li>
-                <Link to="/disclaimer" className="hover:text-white transition-colors">
+                <Link href="/disclaimer" className="hover:text-white transition-colors">
                   Disclaimer
                 </Link>
               </li>
               <li>
-                <Link to="/accessibility" className="hover:text-white transition-colors">
+                <Link href="/accessibility" className="hover:text-white transition-colors">
                   Accessibility Statement
                 </Link>
               </li>

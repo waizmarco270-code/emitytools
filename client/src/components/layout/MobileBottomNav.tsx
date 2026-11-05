@@ -1,41 +1,46 @@
+'use client';
+
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { Home, Compass, Bookmark, LayoutDashboard, User } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
 export const MobileBottomNav: React.FC = () => {
-  const location = useLocation();
+  const pathname = usePathname() || '/';
+  const searchParams = useSearchParams();
+  const isFavorites = searchParams?.get('filter') === 'favorites';
 
   const navItems = [
     {
       label: 'Home',
       href: '/',
       icon: Home,
-      isActive: location.pathname === '/',
+      isActive: pathname === '/',
     },
     {
       label: 'Explore',
       href: '/tools',
       icon: Compass,
-      isActive: location.pathname.startsWith('/tools') && !location.search.includes('favorites'),
+      isActive: pathname.startsWith('/tools') && !isFavorites,
     },
     {
       label: 'Favorites',
       href: '/tools?filter=favorites',
       icon: Bookmark,
-      isActive: location.search.includes('filter=favorites'),
+      isActive: isFavorites,
     },
     {
       label: 'Dashboard',
       href: '/dashboard',
       icon: LayoutDashboard,
-      isActive: location.pathname.startsWith('/dashboard'),
+      isActive: pathname.startsWith('/dashboard'),
     },
     {
       label: 'Profile',
       href: '/profile',
       icon: User,
-      isActive: location.pathname.startsWith('/profile'),
+      isActive: pathname.startsWith('/profile'),
     },
   ];
 
@@ -52,7 +57,7 @@ export const MobileBottomNav: React.FC = () => {
           return (
             <Link
               key={item.label}
-              to={item.href}
+              href={item.href}
               className={cn(
                 'flex flex-col items-center justify-center h-full min-h-[44px] min-w-[44px] transition-all duration-200 select-none relative group',
                 'focus:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-lg',

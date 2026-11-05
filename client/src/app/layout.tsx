@@ -1,0 +1,105 @@
+import type { Metadata, Viewport } from 'next';
+import { Inter, JetBrains_Mono } from 'next/font/google';
+import '@/styles/index.css';
+import { AppShell } from '@/components/layout/AppShell';
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+});
+
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-mono',
+  weight: ['400', '500', '600', '700'],
+});
+
+export const viewport: Viewport = {
+  themeColor: '#080808',
+  colorScheme: 'dark',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://emitytools.com'),
+  title: {
+    default: 'EmityTools — Powerful tools. Simpler workflows.',
+    template: '%s — EmityTools',
+  },
+  description:
+    'Discover powerful online tools designed to simplify everyday tasks, save time and help you work smarter. Built with precision by WaizMarco for EmityGate.',
+  keywords: [
+    'EmityTools',
+    'EmityGate',
+    'WaizMarco',
+    'WaizCipher',
+    'online tools',
+    'PDF toolkit',
+    'image optimizer',
+    'invoice generator',
+    'GST calculator',
+    'EMI calculator',
+    'QR scanner',
+    'text utilities',
+  ],
+  authors: [{ name: 'WaizMarco', url: 'https://emitytools.com/founder' }],
+  creator: 'WaizMarco',
+  publisher: 'EmityGate',
+  icons: {
+    icon: '/favicon.svg',
+    shortcut: '/favicon.svg',
+    apple: '/favicon.svg',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://emitytools.com',
+    siteName: 'EmityTools',
+    title: 'EmityTools — Powerful tools. Simpler workflows.',
+    description:
+      'Discover powerful online tools designed to simplify everyday tasks, save time and help you work smarter. An EmityGate product created by WaizMarco.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'EmityTools — Minimal Luxury Online Tools by WaizMarco',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'EmityTools — Powerful tools. Simpler workflows.',
+    description:
+      'Discover powerful online tools designed to simplify everyday tasks, save time and help you work smarter. An EmityGate product created by WaizMarco.',
+    images: ['/og-image.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" className="dark">
+      <head>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+      </head>
+      <body
+        className={`${inter.variable} ${mono.variable} font-sans bg-[#080808] text-text-primary antialiased min-h-screen selection:bg-white/20 selection:text-white`}
+      >
+        <AppShell>{children}</AppShell>
+      </body>
+    </html>
+  );
+}

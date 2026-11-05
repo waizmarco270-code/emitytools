@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, CornerDownLeft } from 'lucide-react';
 import { TOOLS } from '../../data/toolsData';
@@ -12,7 +14,7 @@ interface SearchModalProps {
 export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const filteredTools = useMemo(() => {
     if (!query.trim()) return TOOLS;
@@ -50,14 +52,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
         setSelectedIndex((prev) => (prev > 0 ? prev - 1 : filteredTools.length - 1));
       } else if (e.key === 'Enter' && filteredTools[selectedIndex]) {
         e.preventDefault();
-        navigate(`/tools/${filteredTools[selectedIndex].slug}`);
+        router.push(`/tools/${filteredTools[selectedIndex].slug}`);
         onClose();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose, filteredTools, selectedIndex, navigate]);
+  }, [isOpen, onClose, filteredTools, selectedIndex, router]);
 
   if (!isOpen) return null;
 
@@ -114,7 +116,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                     key={tool.id}
                     type="button"
                     onClick={() => {
-                      navigate(`/tools/${tool.slug}`);
+                      router.push(`/tools/${tool.slug}`);
                       onClose();
                     }}
                     onMouseEnter={() => setSelectedIndex(index)}
