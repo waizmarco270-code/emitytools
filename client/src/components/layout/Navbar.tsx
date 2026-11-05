@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Search, Menu, X, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Button } from '../common/Button';
+import { Logo } from '../common/Logo';
 import { cn } from '../../utils/cn';
 
 interface NavbarProps {
@@ -34,20 +35,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
         {/* Brand Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg p-1"
+          className="group focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg p-1"
           aria-label="EmityTools Home"
         >
-          <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-black font-bold tracking-tighter text-sm shadow-sm group-hover:scale-105 transition-transform">
-            ET
-          </div>
-          <div className="flex flex-col">
-            <span className="font-bold tracking-tight text-white text-base leading-none">
-              Emity<span className="text-neutral-400">Tools</span>
-            </span>
-            <span className="text-[10px] text-text-muted font-mono leading-none mt-0.5">
-              by EmityGate
-            </span>
-          </div>
+          <Logo size="md" />
         </Link>
 
         {/* Desktop Nav Items */}

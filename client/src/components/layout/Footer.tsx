@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { Logo } from '../common/Logo';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -12,13 +13,8 @@ export const Footer: React.FC = () => {
           {/* Brand info (2 columns on large screens) */}
           <div className="lg:col-span-2 flex flex-col justify-between">
             <div>
-              <Link href="/" className="inline-flex items-center gap-2.5 mb-4 group">
-                <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-black font-bold tracking-tighter text-sm">
-                  ET
-                </div>
-                <span className="font-bold tracking-tight text-white text-lg">
-                  Emity<span className="text-neutral-400">Tools</span>
-                </span>
+              <Link href="/" className="inline-flex items-center mb-4 group" aria-label="EmityTools Home">
+                <Logo size="lg" showParentBrand={false} />
               </Link>
               <p className="text-base text-text-primary font-medium tracking-tight mt-1">
                 Powerful tools. Simpler workflows.

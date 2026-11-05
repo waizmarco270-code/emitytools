@@ -8,6 +8,7 @@ import { SEOHead } from '../../components/seo/SEOHead';
 import { Input } from '../../components/common/Input';
 import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
+import { Logo } from '../../components/common/Logo';
 import { useToast } from '../../components/common/Toast';
 
 export const LoginPage: React.FC = () => {
@@ -45,11 +46,8 @@ export const LoginPage: React.FC = () => {
         <div className="w-full max-w-md">
           {/* Logo & Header */}
           <div className="text-center mb-8">
-            <Link href="/" className="inline-flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-white text-black font-extrabold flex items-center justify-center text-sm">
-                ET
-              </div>
-              <span className="font-bold tracking-tight text-white text-xl">EmityTools</span>
+            <Link href="/" className="inline-flex items-center mb-4 group" aria-label="EmityTools Home">
+              <Logo size="lg" />
             </Link>
             <h1 className="text-2xl font-bold text-white tracking-tight">Welcome back</h1>
             <p className="text-xs text-text-secondary mt-1">
