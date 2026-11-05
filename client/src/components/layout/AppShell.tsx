@@ -1,13 +1,19 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { Navbar } from './Navbar';
 import { MobileBottomNav } from './MobileBottomNav';
 import { Footer } from './Footer';
 import { SearchModal } from './SearchModal';
-import { BackgroundSmoke } from './BackgroundSmoke';
 import { ToastProvider } from '../common/Toast';
+
+// Dynamically import BackgroundSmoke with SSR disabled so it loads smoothly without blocking layout chunks
+const BackgroundSmoke = dynamic(
+  () => import('./BackgroundSmoke').then((mod) => ({ default: mod.BackgroundSmoke })),
+  { ssr: false }
+);
 
 interface AppShellProps {
   children: React.ReactNode;
