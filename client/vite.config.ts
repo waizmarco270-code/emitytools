@@ -16,7 +16,7 @@ export default defineConfig({
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom', 'framer-motion', 'react-helmet-async'],
           'pdf-vendor': ['pdf-lib'],
-          'qr-vendor': ['qrcode'],
+          'qr-vendor': ['qrcode', 'jsqr'],
         },
       },
     },

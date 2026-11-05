@@ -11,6 +11,7 @@ import {
   CreditCard,
   Calculator,
   Type,
+  Scan,
   ArrowUpRight,
   Bookmark,
   LucideIcon,
@@ -30,6 +31,7 @@ const iconMap: Record<string, LucideIcon> = {
   CreditCard,
   Calculator,
   Type,
+  Scan,
 };
 
 interface ToolCardProps {

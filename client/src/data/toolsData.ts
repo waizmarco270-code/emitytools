@@ -141,6 +141,26 @@ export const TOOLS: ToolMetadata[] = [
     privacyNote: 'All QR matrices are computed entirely in client JavaScript.'
   },
   {
+    id: 'qr-scanner',
+    name: 'QR Code Scanner',
+    slug: 'qr-scanner',
+    description: 'Fast online camera and image QR reader with smart Wi-Fi, URL, and contact action triggers.',
+    longDescription: 'High-speed client-side QR decoder supporting live camera viewfinders, screenshot uploads, and clipboard paste. Automatically detects URLs, Wi-Fi credentials, and contact cards without server uploads.',
+    category: 'Productivity',
+    iconName: 'Scan',
+    isPopular: true,
+    status: 'available',
+    badge: 'New',
+    features: [
+      'Live camera scanner with multi-camera switcher & reticle',
+      'Image file drag-and-drop & clipboard paste (Ctrl+V)',
+      'Smart payload parsing: Wi-Fi, URLs, vCards, emails, phone numbers',
+      'Local scan history with one-click copy',
+      '100% Client-side privacy: Video and images never leave your device'
+    ],
+    privacyNote: 'Camera stream and image frames are analyzed locally in browser memory.'
+  },
+  {
     id: 'invoice-generator',
     name: 'Invoice Generator',
     slug: 'invoice-generator',

@@ -23,6 +23,7 @@ import { PdfCompressorPage } from './pages/tools/PdfCompressorPage';
 import { ImageOptimizerPage } from './pages/tools/ImageOptimizerPage';
 import { ImageConverterPage } from './pages/tools/ImageConverterPage';
 import { QrGeneratorPage } from './pages/tools/QrGeneratorPage';
+import { QrScannerPage } from './pages/tools/QrScannerPage';
 import { InvoiceGeneratorPage } from './pages/tools/InvoiceGeneratorPage';
 import { GstCalculatorPage } from './pages/tools/GstCalculatorPage';
 import { EmiCalculatorPage } from './pages/tools/EmiCalculatorPage';
@@ -44,6 +45,7 @@ export const App: React.FC = () => {
         <Route path="tools/image-optimizer" element={<ImageOptimizerPage />} />
         <Route path="tools/image-converter" element={<ImageConverterPage />} />
         <Route path="tools/qr-generator" element={<QrGeneratorPage />} />
+        <Route path="tools/qr-scanner" element={<QrScannerPage />} />
 
         {/* Phase 3 Productivity & Commercial Tools */}
         <Route path="tools/invoice-generator" element={<InvoiceGeneratorPage />} />
