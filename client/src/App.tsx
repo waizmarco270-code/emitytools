@@ -18,6 +18,11 @@ import { SignupPage } from './pages/auth/SignupPage';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
 import { ProfilePage } from './pages/dashboard/ProfilePage';
 import { ToolPlaceholderPage } from './pages/ToolPlaceholderPage';
+import { PdfToolkitPage } from './pages/tools/PdfToolkitPage';
+import { PdfCompressorPage } from './pages/tools/PdfCompressorPage';
+import { ImageOptimizerPage } from './pages/tools/ImageOptimizerPage';
+import { ImageConverterPage } from './pages/tools/ImageConverterPage';
+import { QrGeneratorPage } from './pages/tools/QrGeneratorPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export const App: React.FC = () => {
@@ -27,6 +32,15 @@ export const App: React.FC = () => {
         {/* Core Public Pages */}
         <Route index element={<HomePage />} />
         <Route path="tools" element={<ExplorePage />} />
+        
+        {/* Phase 2 Core Launch Tools */}
+        <Route path="tools/pdf-toolkit" element={<PdfToolkitPage />} />
+        <Route path="tools/pdf-compressor" element={<PdfCompressorPage />} />
+        <Route path="tools/image-optimizer" element={<ImageOptimizerPage />} />
+        <Route path="tools/image-converter" element={<ImageConverterPage />} />
+        <Route path="tools/qr-generator" element={<QrGeneratorPage />} />
+
+        {/* Dynamic & Upcoming Phase 3 Tool Routes */}
         <Route path="tools/:slug" element={<ToolPlaceholderPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="founder" element={<FounderPage />} />
@@ -55,3 +69,4 @@ export const App: React.FC = () => {
 };
 
 export default App;
+

@@ -55,3 +55,4 @@ export interface SEOProps {
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
   breadcrumbs?: BreadcrumbItem[];
 }
+

@@ -93,3 +93,4 @@ export const FAQ_DATA: FAQItem[] = [
     answer: 'You can report bugs, interface quirks, or unexpected errors directly through our Contact Us page. Our team reviews all technical reports promptly.',
   },
 ];
+

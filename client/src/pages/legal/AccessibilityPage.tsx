@@ -78,3 +78,4 @@ export const AccessibilityPage: React.FC = () => {
     </>
   );
 };
+

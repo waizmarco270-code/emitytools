@@ -129,3 +129,4 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     </Helmet>
   );
 };
+

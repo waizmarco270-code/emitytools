@@ -34,3 +34,4 @@ EmityTools processes files primarily on the client-side within the user's browse
 - Contact: https://emitytools.com/contact
 - Privacy Policy: https://emitytools.com/privacy
 - Terms of Service: https://emitytools.com/terms
+

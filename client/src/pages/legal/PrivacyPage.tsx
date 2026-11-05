@@ -94,3 +94,4 @@ export const PrivacyPage: React.FC = () => {
     </>
   );
 };
+

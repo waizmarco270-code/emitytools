@@ -238,3 +238,4 @@ export const TOOLS: ToolMetadata[] = [
     privacyNote: 'All text analysis and manipulations happen purely within client memory.'
   }
 ];
+
