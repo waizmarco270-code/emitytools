@@ -23,6 +23,11 @@ import { PdfCompressorPage } from './pages/tools/PdfCompressorPage';
 import { ImageOptimizerPage } from './pages/tools/ImageOptimizerPage';
 import { ImageConverterPage } from './pages/tools/ImageConverterPage';
 import { QrGeneratorPage } from './pages/tools/QrGeneratorPage';
+import { InvoiceGeneratorPage } from './pages/tools/InvoiceGeneratorPage';
+import { GstCalculatorPage } from './pages/tools/GstCalculatorPage';
+import { EmiCalculatorPage } from './pages/tools/EmiCalculatorPage';
+import { PercentageCalculatorPage } from './pages/tools/PercentageCalculatorPage';
+import { TextToolkitPage } from './pages/tools/TextToolkitPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export const App: React.FC = () => {
@@ -40,7 +45,14 @@ export const App: React.FC = () => {
         <Route path="tools/image-converter" element={<ImageConverterPage />} />
         <Route path="tools/qr-generator" element={<QrGeneratorPage />} />
 
-        {/* Dynamic & Upcoming Phase 3 Tool Routes */}
+        {/* Phase 3 Productivity & Commercial Tools */}
+        <Route path="tools/invoice-generator" element={<InvoiceGeneratorPage />} />
+        <Route path="tools/gst-calculator" element={<GstCalculatorPage />} />
+        <Route path="tools/emi-calculator" element={<EmiCalculatorPage />} />
+        <Route path="tools/percentage-calculator" element={<PercentageCalculatorPage />} />
+        <Route path="tools/text-toolkit" element={<TextToolkitPage />} />
+
+        {/* Dynamic & Fallback Tool Route */}
         <Route path="tools/:slug" element={<ToolPlaceholderPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="founder" element={<FounderPage />} />
