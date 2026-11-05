@@ -12,6 +12,7 @@ import {
   Calculator,
   Type,
   Scan,
+  Lock,
   ArrowUpRight,
   Bookmark,
   LucideIcon,
@@ -32,6 +33,7 @@ const iconMap: Record<string, LucideIcon> = {
   Calculator,
   Type,
   Scan,
+  Lock,
 };
 
 interface ToolCardProps {

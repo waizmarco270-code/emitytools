@@ -161,6 +161,26 @@ export const TOOLS: ToolMetadata[] = [
     privacyNote: 'Camera stream and image frames are analyzed locally in browser memory.'
   },
   {
+    id: 'waizcipher',
+    name: 'WaizCipher',
+    slug: 'waizcipher',
+    description: 'Proprietary secret message encryption and invisible ghost text steganography engine.',
+    longDescription: 'Proprietary cryptographic cipher created by WaizMarco for EmityGate. Encrypt secrets into futuristic monochrome WaizGlyph runes with cyber audio playback or hide confidential text invisibly inside normal innocent sentences using zero-width steganography.',
+    category: 'Productivity',
+    iconName: 'Lock',
+    isPopular: true,
+    status: 'available',
+    badge: 'Proprietary',
+    features: [
+      'Ghost Text: Hides secrets invisibly inside normal innocent messages (Zero-Width Steganography)',
+      'WaizGlyph Runes: Transforms text into futuristic monochrome sci-fi glyphs',
+      'Cyber Synth Audio: Generates high-tech synthetic audio pulses of cipher messages',
+      'AES-256-GCM Military Grade: Hardware-accelerated Web Crypto API with custom passkey support',
+      'Secret QR Code generation and one-click decode engine'
+    ],
+    privacyNote: '100% Client-side cryptography. Keys and plaintexts never touch any network.'
+  },
+  {
     id: 'invoice-generator',
     name: 'Invoice Generator',
     slug: 'invoice-generator',
