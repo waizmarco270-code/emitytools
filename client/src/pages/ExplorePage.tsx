@@ -103,28 +103,28 @@ export const ExplorePage: React.FC = () => {
     <>
       <SEOHead
         title="Explore All Tools"
-        description="Browse all 10 curated online tools for documents, images, business invoicing, and financial calculations. Client-side, fast, and privacy-conscious."
+        description="Browse all 12 curated online tools for documents, images, QR codes, proprietary encryption, business invoicing, and financial calculations. Client-side, fast, and privacy-conscious."
         canonical="/tools"
         breadcrumbs={[{ label: 'Explore Tools', href: '/tools' }]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 py-8 sm:py-12">
         <Breadcrumbs items={[{ label: 'Explore Tools' }]} />
 
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h1 className="text-3xl sm:text-4xl 2xl:text-5xl font-extrabold text-white tracking-tight">
             Explore All Tools
           </h1>
-          <p className="text-sm text-text-secondary mt-2 max-w-2xl leading-relaxed">
-            Discover our collection of 10 launch utilities engineered for precision, speed, and privacy. Filter by category or search by specific capability.
+          <p className="text-sm sm:text-base text-text-secondary mt-2 max-w-2xl leading-relaxed">
+            Discover our collection of 12 production tools engineered for precision, speed, and privacy. Filter by category or search by specific capability.
           </p>
         </div>
 
         {/* Filter & Search Bar */}
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8">
           {/* Search Input */}
-          <div className="relative flex-1 max-w-md">
+          <div className="relative flex-1 max-w-md 2xl:max-w-lg">
             <Search className="w-4 h-4 text-text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -228,7 +228,7 @@ export const ExplorePage: React.FC = () => {
 
         {/* Tool Cards Grid */}
         {filteredTools.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-4 gap-5 sm:gap-6">
             {filteredTools.map((tool) => (
               <ToolCard
                 key={tool.id}

@@ -51,6 +51,13 @@ export const TOOLS: ToolMetadata[] = [
     isPopular: true,
     status: 'available',
     badge: 'Popular',
+    colorTheme: {
+      primary: '#F43F5E',
+      badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+      iconClass: 'bg-rose-500/15 text-rose-400 border-rose-500/30 group-hover:bg-rose-500 group-hover:text-white',
+      borderHoverClass: 'hover:border-rose-500/40 hover:shadow-[0_0_35px_rgba(244,63,94,0.14)]',
+      glowGradient: 'from-rose-500/15 via-rose-500/5 to-transparent',
+    },
     features: [
       'Merge multiple PDF documents into one cohesive file',
       'Split PDF pages by individual numbers or page ranges',
@@ -72,6 +79,13 @@ export const TOOLS: ToolMetadata[] = [
     isPopular: true,
     status: 'available',
     badge: 'Popular',
+    colorTheme: {
+      primary: '#F59E0B',
+      badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+      iconClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30 group-hover:bg-amber-500 group-hover:text-black',
+      borderHoverClass: 'hover:border-amber-500/40 hover:shadow-[0_0_35px_rgba(245,158,11,0.14)]',
+      glowGradient: 'from-amber-500/15 via-amber-500/5 to-transparent',
+    },
     features: [
       'Granular compression modes: Standard, High, and Extreme',
       'Direct file size comparison before and after compression',
@@ -92,6 +106,13 @@ export const TOOLS: ToolMetadata[] = [
     isPopular: true,
     status: 'available',
     badge: 'Popular',
+    colorTheme: {
+      primary: '#06B6D4',
+      badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+      iconClass: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30 group-hover:bg-cyan-500 group-hover:text-black',
+      borderHoverClass: 'hover:border-cyan-500/40 hover:shadow-[0_0_35px_rgba(6,182,212,0.14)]',
+      glowGradient: 'from-cyan-500/15 via-cyan-500/5 to-transparent',
+    },
     features: [
       'Interactive quality slider with instant live preview',
       'Custom width & height downscaling with aspect ratio lock',
@@ -111,6 +132,13 @@ export const TOOLS: ToolMetadata[] = [
     iconName: 'RefreshCw',
     isPopular: false,
     status: 'available',
+    colorTheme: {
+      primary: '#3B82F6',
+      badgeClass: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+      iconClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30 group-hover:bg-blue-500 group-hover:text-white',
+      borderHoverClass: 'hover:border-blue-500/40 hover:shadow-[0_0_35px_rgba(59,130,246,0.14)]',
+      glowGradient: 'from-blue-500/15 via-blue-500/5 to-transparent',
+    },
     features: [
       'Convert between JPG, PNG, and WebP',
       'Lossless transparency preservation when exporting to PNG & WebP',
@@ -131,6 +159,13 @@ export const TOOLS: ToolMetadata[] = [
     isPopular: true,
     status: 'available',
     badge: 'Popular',
+    colorTheme: {
+      primary: '#10B981',
+      badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+      iconClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 group-hover:bg-emerald-500 group-hover:text-black',
+      borderHoverClass: 'hover:border-emerald-500/40 hover:shadow-[0_0_35px_rgba(16,185,129,0.14)]',
+      glowGradient: 'from-emerald-500/15 via-emerald-500/5 to-transparent',
+    },
     features: [
       'Multi-payload support: URL, Text, Wi-Fi, vCard, Email, Phone',
       'High-resolution vector SVG and raster PNG downloads',
@@ -151,6 +186,13 @@ export const TOOLS: ToolMetadata[] = [
     isPopular: true,
     status: 'available',
     badge: 'New',
+    colorTheme: {
+      primary: '#14B8A6',
+      badgeClass: 'bg-teal-500/15 text-teal-300 border-teal-500/30',
+      iconClass: 'bg-teal-500/15 text-teal-400 border-teal-500/30 group-hover:bg-teal-500 group-hover:text-black',
+      borderHoverClass: 'hover:border-teal-500/40 hover:shadow-[0_0_35px_rgba(20,184,166,0.14)]',
+      glowGradient: 'from-teal-500/15 via-teal-500/5 to-transparent',
+    },
     features: [
       'Live camera scanner with multi-camera switcher & reticle',
       'Image file drag-and-drop & clipboard paste (Ctrl+V)',
@@ -171,6 +213,13 @@ export const TOOLS: ToolMetadata[] = [
     isPopular: true,
     status: 'available',
     badge: 'Proprietary',
+    colorTheme: {
+      primary: '#A855F7',
+      badgeClass: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+      iconClass: 'bg-purple-500/15 text-purple-400 border-purple-500/30 group-hover:bg-purple-500 group-hover:text-white',
+      borderHoverClass: 'hover:border-purple-500/50 hover:shadow-[0_0_40px_rgba(168,85,247,0.2)]',
+      glowGradient: 'from-purple-500/20 via-purple-500/5 to-transparent',
+    },
     features: [
       'Ghost Text: Hides secrets invisibly inside normal innocent messages (Zero-Width Steganography)',
       'WaizGlyph Runes: Transforms text into futuristic monochrome sci-fi glyphs',
@@ -191,6 +240,13 @@ export const TOOLS: ToolMetadata[] = [
     isPopular: true,
     status: 'available',
     badge: 'Popular',
+    colorTheme: {
+      primary: '#6366F1',
+      badgeClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+      iconClass: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30 group-hover:bg-indigo-500 group-hover:text-white',
+      borderHoverClass: 'hover:border-indigo-500/40 hover:shadow-[0_0_35px_rgba(99,102,241,0.14)]',
+      glowGradient: 'from-indigo-500/15 via-indigo-500/5 to-transparent',
+    },
     features: [
       'Complete invoice meta: Invoice #, Issue Date, Due Date, Payment Terms',
       'Itemized rows with quantity, rate, discount, and tax rate',
@@ -210,6 +266,13 @@ export const TOOLS: ToolMetadata[] = [
     iconName: 'Percent',
     isPopular: true,
     status: 'available',
+    colorTheme: {
+      primary: '#F97316',
+      badgeClass: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+      iconClass: 'bg-orange-500/15 text-orange-400 border-orange-500/30 group-hover:bg-orange-500 group-hover:text-white',
+      borderHoverClass: 'hover:border-orange-500/40 hover:shadow-[0_0_35px_rgba(249,115,22,0.14)]',
+      glowGradient: 'from-orange-500/15 via-orange-500/5 to-transparent',
+    },
     features: [
       'GST Inclusive and GST Exclusive calculation modes',
       'All official GST slab rates: 5%, 12%, 18%, 28%, and custom rates',
@@ -229,6 +292,13 @@ export const TOOLS: ToolMetadata[] = [
     iconName: 'CreditCard',
     isPopular: false,
     status: 'available',
+    colorTheme: {
+      primary: '#22C55E',
+      badgeClass: 'bg-green-500/15 text-green-300 border-green-500/30',
+      iconClass: 'bg-green-500/15 text-green-400 border-green-500/30 group-hover:bg-green-500 group-hover:text-black',
+      borderHoverClass: 'hover:border-green-500/40 hover:shadow-[0_0_35px_rgba(34,197,94,0.14)]',
+      glowGradient: 'from-green-500/15 via-green-500/5 to-transparent',
+    },
     features: [
       'Interactive sliders for Loan Principal, Interest Rate, and Tenure',
       'Instant Monthly EMI, Total Interest, and Total Amount computation',
@@ -248,6 +318,13 @@ export const TOOLS: ToolMetadata[] = [
     iconName: 'Calculator',
     isPopular: false,
     status: 'available',
+    colorTheme: {
+      primary: '#EAB308',
+      badgeClass: 'bg-yellow-500/15 text-yellow-300 border-yellow-500/30',
+      iconClass: 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30 group-hover:bg-yellow-500 group-hover:text-black',
+      borderHoverClass: 'hover:border-yellow-500/40 hover:shadow-[0_0_35px_rgba(234,179,8,0.14)]',
+      glowGradient: 'from-yellow-500/15 via-yellow-500/5 to-transparent',
+    },
     features: [
       'Calculate X% of Y instantly',
       'Percentage increase and decrease calculation',
@@ -268,6 +345,13 @@ export const TOOLS: ToolMetadata[] = [
     isPopular: true,
     status: 'available',
     badge: 'Popular',
+    colorTheme: {
+      primary: '#D946EF',
+      badgeClass: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
+      iconClass: 'bg-fuchsia-500/15 text-fuchsia-400 border-fuchsia-500/30 group-hover:bg-fuchsia-500 group-hover:text-white',
+      borderHoverClass: 'hover:border-fuchsia-500/40 hover:shadow-[0_0_35px_rgba(217,70,239,0.14)]',
+      glowGradient: 'from-fuchsia-500/15 via-fuchsia-500/5 to-transparent',
+    },
     features: [
       'Live metric analysis: Words, Characters, Sentences, Paragraphs, Reading Time',
       'Transformations: UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case',

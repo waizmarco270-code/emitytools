@@ -6,6 +6,14 @@ export type ToolCategory =
   | 'Finance'
   | 'Text Utilities';
 
+export interface ToolColorTheme {
+  primary: string;
+  badgeClass: string;
+  iconClass: string;
+  borderHoverClass: string;
+  glowGradient: string;
+}
+
 export interface ToolMetadata {
   id: string;
   name: string;
@@ -19,6 +27,7 @@ export interface ToolMetadata {
   isPopular?: boolean;
   status: 'available' | 'in-development' | 'beta';
   privacyNote: string;
+  colorTheme?: ToolColorTheme;
 }
 
 export interface CategoryInfo {

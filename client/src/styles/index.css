@@ -12,14 +12,18 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
     color-scheme: dark;
     background-color: #080808;
+    font-synthesis: none;
   }
 
   body {
     min-height: 100vh;
     overflow-x: hidden;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+    letter-spacing: -0.011em;
   }
 
   /* Custom luxury scrollbar */
@@ -95,6 +99,126 @@
 
   .luxury-border:hover {
     border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  /* Smoke & Atmospheric Mist Utilities */
+  .smoke-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+    contain: paint;
+  }
+
+  .smoke-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(100px);
+    will-change: transform, opacity;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  @keyframes smokeDrift1 {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      opacity: 0.35;
+    }
+    33% {
+      transform: translate3d(60px, -40px, 0) scale(1.18) rotate(25deg);
+      opacity: 0.55;
+    }
+    66% {
+      transform: translate3d(-40px, 30px, 0) scale(0.92) rotate(-15deg);
+      opacity: 0.4;
+    }
+    100% {
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes smokeDrift2 {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      opacity: 0.25;
+    }
+    40% {
+      transform: translate3d(-70px, 50px, 0) scale(1.25) rotate(-35deg);
+      opacity: 0.45;
+    }
+    80% {
+      transform: translate3d(50px, -30px, 0) scale(0.88) rotate(20deg);
+      opacity: 0.3;
+    }
+    100% {
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      opacity: 0.25;
+    }
+  }
+
+  @keyframes smokeDrift3 {
+    0% {
+      transform: translate3d(0, 0, 0) scale(0.95);
+      opacity: 0.2;
+    }
+    50% {
+      transform: translate3d(80px, 40px, 0) scale(1.2);
+      opacity: 0.4;
+    }
+    100% {
+      transform: translate3d(0, 0, 0) scale(0.95);
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes smokeDrift4 {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translate3d(-50px, -60px, 0) scale(1.15);
+      opacity: 0.5;
+    }
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.3;
+    }
+  }
+
+  @keyframes floatParticle {
+    0% {
+      transform: translateY(100vh) translateX(0) scale(0.6);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.8;
+    }
+    90% {
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(-20vh) translateX(40px) scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  .animate-smoke-1 {
+    animation: smokeDrift1 26s ease-in-out infinite;
+  }
+
+  .animate-smoke-2 {
+    animation: smokeDrift2 32s ease-in-out infinite;
+  }
+
+  .animate-smoke-3 {
+    animation: smokeDrift3 22s ease-in-out infinite;
+  }
+
+  .animate-smoke-4 {
+    animation: smokeDrift4 36s ease-in-out infinite;
   }
 }
 

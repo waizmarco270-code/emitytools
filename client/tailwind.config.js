@@ -54,6 +54,10 @@ export default {
       backdropBlur: {
         xs: '2px',
       },
+      screens: {
+        '3xl': '1920px',
+        '4xl': '2560px',
+      },
       animation: {
         'fade-in': 'fadeIn 0.3s ease-in-out',
         'slide-up': 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',

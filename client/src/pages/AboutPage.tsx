@@ -16,7 +16,7 @@ export const AboutPage: React.FC = () => {
         breadcrumbs={[{ label: 'About Us', href: '/about' }]}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="max-w-4xl 2xl:max-w-5xl 3xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 py-8 sm:py-12">
         <Breadcrumbs items={[{ label: 'About Us' }]} />
 
         {/* Header */}

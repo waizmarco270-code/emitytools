@@ -339,7 +339,7 @@ export const QrScannerPage: React.FC = () => {
       {/* Hidden processing canvas */}
       <canvas ref={canvasRef} className="hidden" />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="max-w-5xl 2xl:max-w-6xl 3xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 py-8 sm:py-12">
         <Breadcrumbs
           items={[
             { label: 'Explore Tools', href: '/tools' },

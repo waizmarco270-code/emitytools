@@ -7,7 +7,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="w-full bg-background-secondary border-t border-border mt-20 pt-16 pb-12 sm:pb-16 text-text-secondary text-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-border">
           {/* Brand info (2 columns on large screens) */}
           <div className="lg:col-span-2 flex flex-col justify-between">
