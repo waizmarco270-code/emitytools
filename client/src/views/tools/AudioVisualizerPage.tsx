@@ -14,13 +14,17 @@ import {
   Sliders,
   CheckCircle2,
   Disc,
+  Scissors,
+  Mic2,
 } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
 import { VisualizerCanvas } from '../../components/tools/audio-visualizer/VisualizerCanvas';
 import { AudioControls } from '../../components/tools/audio-visualizer/AudioControls';
 import { VisualizerSettings } from '../../components/tools/audio-visualizer/VisualizerSettings';
 import { VideoExportModal } from '../../components/tools/audio-visualizer/VideoExportModal';
+import { AudioTrimmer } from '../../components/tools/audio-visualizer/AudioTrimmer';
 import { generateDemoBeat } from '../../components/tools/audio-visualizer/demoBeatGenerator';
+import { parseID3Tags } from '../../components/tools/audio-visualizer/id3Reader';
 import {
   VisualizerConfig,
   TrackMeta,
@@ -42,6 +46,7 @@ export const AudioVisualizerPage: React.FC = () => {
     preset: 'radial-halo',
     aspectRatio: '16:9',
     coverMode: 'card',
+    backgroundStyle: 'stardust',
     themePreset: 'violet',
     customPrimary: '#8B5CF6',
     customSecondary: '#06B6D4',
@@ -50,6 +55,14 @@ export const AudioVisualizerPage: React.FC = () => {
     backgroundBlur: 25,
     spinSpeed: 1.0,
     pulseIntensity: 1.0,
+    // Cinematic VFX
+    bassShake: true,
+    lensFlares: true,
+    crtScanlines: false,
+    // Live Lyrics
+    showLyrics: false,
+    lyrics: [],
+    lyricsRawText: '',
   });
 
   const [trackMeta, setTrackMeta] = useState<TrackMeta>({
@@ -71,6 +84,11 @@ export const AudioVisualizerPage: React.FC = () => {
   const [duration, setDuration] = useState<number>(0);
   const [volume, setVolume] = useState<number>(0.9);
   const [isMuted, setIsMuted] = useState<boolean>(false);
+
+  // Audio Trimmer state
+  const [trimStart, setTrimStart] = useState<number>(0);
+  const [trimEnd, setTrimEnd] = useState<number>(30);
+  const [isTrimEnabled, setIsTrimEnabled] = useState<boolean>(false);
 
   // Cover image element for Canvas
   const [coverImage, setCoverImage] = useState<HTMLImageElement | null>(null);
@@ -112,6 +130,17 @@ export const AudioVisualizerPage: React.FC = () => {
     }
   };
 
+  // Trimmer loop enforcement
+  const handleTimeUpdate = () => {
+    if (!audioRef.current) return;
+    const time = audioRef.current.currentTime;
+    setCurrentTime(time);
+
+    if (isTrimEnabled && time >= trimEnd) {
+      audioRef.current.currentTime = trimStart;
+    }
+  };
+
   // Keyboard spacebar play/pause shortcut
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -126,7 +155,7 @@ export const AudioVisualizerPage: React.FC = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isPlaying, audioUrl]);
+  }, [isPlaying, audioUrl, isTrimEnabled, trimStart]);
 
   const togglePlay = async () => {
     if (!audioRef.current) return;
@@ -142,6 +171,9 @@ export const AudioVisualizerPage: React.FC = () => {
         return;
       }
       try {
+        if (isTrimEnabled && (audioRef.current.currentTime < trimStart || audioRef.current.currentTime >= trimEnd)) {
+          audioRef.current.currentTime = trimStart;
+        }
         await audioRef.current.play();
         setIsPlaying(true);
       } catch (err) {
@@ -171,8 +203,8 @@ export const AudioVisualizerPage: React.FC = () => {
     }
   };
 
-  // Audio file upload
-  const handleAudioUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Audio file upload with auto ID3 tag and cover extraction
+  const handleAudioUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -180,7 +212,7 @@ export const AudioVisualizerPage: React.FC = () => {
     setAudioUrl(url);
     setAudioName(file.name);
 
-    // Extract title from file name
+    // Initial fallback title
     const cleanTitle = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
     setTrackMeta((prev) => ({
       ...prev,
@@ -192,6 +224,31 @@ export const AudioVisualizerPage: React.FC = () => {
       audioRef.current.load();
       initAudioEngine();
     }
+
+    // Try parsing ID3 tags (embedded album art, Title, Artist, Album)
+    try {
+      const id3 = await parseID3Tags(file);
+      if (id3.title || id3.artist || id3.album) {
+        setTrackMeta((prev) => ({
+          ...prev,
+          title: id3.title || prev.title,
+          artist: id3.artist || prev.artist,
+          album: id3.album || prev.album,
+        }));
+      }
+      if (id3.coverBlobUrl) {
+        const img = new Image();
+        img.src = id3.coverBlobUrl;
+        img.onload = () => {
+          setCoverImage(img);
+          success(`Loaded "${file.name}" with embedded album artwork & ID3 tags!`);
+        };
+        return;
+      }
+    } catch (err) {
+      console.warn('ID3 parsing skipped:', err);
+    }
+
     success(`Loaded "${file.name}"`);
   };
 
@@ -216,6 +273,8 @@ export const AudioVisualizerPage: React.FC = () => {
       const demo = await generateDemoBeat();
       setAudioUrl(demo.audioUrl);
       setAudioName('Emity Electronic Synth Arp (Demo)');
+      setDuration(demo.duration);
+      setTrimEnd(demo.duration);
       setTrackMeta((prev) => ({
         ...prev,
         title: 'Cyber Drift',
@@ -244,7 +303,7 @@ export const AudioVisualizerPage: React.FC = () => {
     <>
       <SEOHead
         title="EmityWave Studio — Audio to Video & Music Visualizer"
-        description="Convert MP3 music tracks into animated visualizer videos with custom album cover art, 6 dynamic reactive soundwaves, and instant 1080p client-side export."
+        description="Convert MP3 music tracks into animated visualizer videos with custom album cover art, 10 dynamic reactive soundwaves, 6 animated background themes, cinematic camera shake, and instant 1080p client-side export."
         canonical="/tools/audio-visualizer"
       />
 
@@ -252,11 +311,13 @@ export const AudioVisualizerPage: React.FC = () => {
       <audio
         ref={audioRef}
         src={audioUrl || undefined}
-        onTimeUpdate={() => {
-          if (audioRef.current) setCurrentTime(audioRef.current.currentTime);
-        }}
+        onTimeUpdate={handleTimeUpdate}
         onLoadedMetadata={() => {
-          if (audioRef.current) setDuration(audioRef.current.duration);
+          if (audioRef.current) {
+            const d = audioRef.current.duration;
+            setDuration(d);
+            setTrimEnd(Math.min(30, d));
+          }
         }}
         onEnded={() => setIsPlaying(false)}
         crossOrigin="anonymous"
@@ -276,7 +337,7 @@ export const AudioVisualizerPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-violet-500/15 text-violet-300 border border-violet-500/30">
               <Sparkles className="w-3 h-3" />
-              Tool 13 • EmityWave Studio
+              Tool 13 • EmityWave Studio Pro
             </span>
           </div>
         </div>
@@ -289,10 +350,10 @@ export const AudioVisualizerPage: React.FC = () => {
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                EmityWave <span className="text-violet-400">Studio</span>
+                EmityWave <span className="text-violet-400">Studio Pro</span>
               </h1>
               <p className="text-xs sm:text-sm text-text-secondary mt-0.5">
-                Turn your music into cinema. 6 real-time audio visualizers, album cover styling, and instant Full HD video export.
+                Turn your music into cinema. 10 real-time audio visualizers, 6 animated background themes, live synced lyrics, and instant Full HD video export.
               </p>
             </div>
           </div>
@@ -300,7 +361,7 @@ export const AudioVisualizerPage: React.FC = () => {
 
         {/* Main Workstation Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left Column: Visualizer Canvas Display & Audio Controls */}
+          {/* Left Column: Visualizer Canvas Display, Audio Controls & Trimmer */}
           <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
             <div className="relative w-full rounded-2xl overflow-hidden bg-black/60 border border-border/80 p-2 sm:p-3 flex items-center justify-center min-h-[340px] sm:min-h-[460px]">
               <VisualizerCanvas
@@ -332,6 +393,20 @@ export const AudioVisualizerPage: React.FC = () => {
               onCoverUpload={handleCoverUpload}
               onLoadDemoTrack={handleLoadDemoTrack}
             />
+
+            {/* Audio Waveform Trimmer */}
+            <AudioTrimmer
+              duration={duration}
+              trimStart={trimStart}
+              trimEnd={trimEnd}
+              isTrimEnabled={isTrimEnabled}
+              onUpdateTrim={(start, end, enabled) => {
+                setTrimStart(start);
+                setTrimEnd(end);
+                setIsTrimEnabled(enabled);
+              }}
+              onSeek={handleSeek}
+            />
           </div>
 
           {/* Right Column: Studio Customizer Controls */}
@@ -339,6 +414,7 @@ export const AudioVisualizerPage: React.FC = () => {
             <VisualizerSettings
               config={config}
               trackMeta={trackMeta}
+              duration={duration}
               onUpdateConfig={(updates) => setConfig((prev) => ({ ...prev, ...updates }))}
               onUpdateTrackMeta={(updates) => setTrackMeta((prev) => ({ ...prev, ...updates }))}
               onOpenExportModal={() => setIsExportModalOpen(true)}
@@ -406,6 +482,9 @@ export const AudioVisualizerPage: React.FC = () => {
         audioSourceNode={sourceNodeRef.current}
         duration={duration}
         trackTitle={trackMeta.title}
+        trimStart={trimStart}
+        trimEnd={trimEnd}
+        isTrimEnabled={isTrimEnabled}
       />
     </>
   );

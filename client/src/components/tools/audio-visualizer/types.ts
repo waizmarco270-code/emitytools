@@ -4,11 +4,30 @@ export type VisualizerPreset =
   | 'neon-oscilloscope'
   | 'cosmic-particles'
   | 'vinyl-turntable'
-  | 'matrix-dots';
+  | 'matrix-dots'
+  | 'infinity-mirror'
+  | 'cyber-tunnel'
+  | 'audio-aura'
+  | 'fluid-blob';
 
 export type AspectRatio = '16:9' | '9:16' | '1:1';
 
-export type CoverMode = 'card' | 'circle' | 'vinyl' | 'backdrop';
+export type CoverMode =
+  | 'card'
+  | 'circle'
+  | 'vinyl'
+  | 'cassette'
+  | 'cd-jewel'
+  | 'backdrop'
+  | 'minimal-none';
+
+export type BackgroundStyle =
+  | 'stardust'
+  | 'cyber-grid'
+  | 'aurora-smoke'
+  | 'bokeh-lights'
+  | 'digital-rain'
+  | 'pure-void';
 
 export type ColorThemePreset =
   | 'monochrome'
@@ -23,6 +42,11 @@ export interface ThemeColors {
   secondary: string;
   glow: string;
   background: string;
+}
+
+export interface LyricLine {
+  time: number; // in seconds
+  text: string;
 }
 
 export interface TrackMeta {
@@ -40,6 +64,7 @@ export interface VisualizerConfig {
   preset: VisualizerPreset;
   aspectRatio: AspectRatio;
   coverMode: CoverMode;
+  backgroundStyle: BackgroundStyle;
   themePreset: ColorThemePreset;
   customPrimary: string;
   customSecondary: string;
@@ -48,6 +73,14 @@ export interface VisualizerConfig {
   backgroundBlur: number;
   spinSpeed: number;
   pulseIntensity: number;
+  // Cinematic VFX Toggles
+  bassShake: boolean;
+  lensFlares: boolean;
+  crtScanlines: boolean;
+  // Lyrics
+  showLyrics: boolean;
+  lyrics: LyricLine[];
+  lyricsRawText: string;
 }
 
 export interface AudioState {
@@ -58,4 +91,7 @@ export interface AudioState {
   isMuted: boolean;
   audioName: string;
   coverUrl: string | null;
+  trimStart: number;
+  trimEnd: number;
+  isTrimEnabled: boolean;
 }

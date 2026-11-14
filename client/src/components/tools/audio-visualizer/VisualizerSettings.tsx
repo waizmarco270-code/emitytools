@@ -13,6 +13,16 @@ import {
   BarChart2,
   CircleDot,
   Grid,
+  Zap,
+  Film,
+  Camera,
+  Sun,
+  Tv,
+  Box,
+  Layers,
+  Repeat,
+  Radio,
+  Eye,
 } from 'lucide-react';
 import {
   VisualizerConfig,
@@ -21,15 +31,18 @@ import {
   AspectRatio,
   CoverMode,
   ColorThemePreset,
+  BackgroundStyle,
 } from './types';
-import { PRESET_OPTIONS, ASPECT_RATIOS } from './themePresets';
+import { PRESET_OPTIONS, ASPECT_RATIOS, BACKGROUND_STYLES, COVER_MODES } from './themePresets';
 import { Button } from '../../common/Button';
 import { Input } from '../../common/Input';
+import { LyricsEditor } from './LyricsEditor';
 import { cn } from '../../../utils/cn';
 
 interface VisualizerSettingsProps {
   config: VisualizerConfig;
   trackMeta: TrackMeta;
+  duration: number;
   onUpdateConfig: (updates: Partial<VisualizerConfig>) => void;
   onUpdateTrackMeta: (updates: Partial<TrackMeta>) => void;
   onOpenExportModal: () => void;
@@ -39,12 +52,13 @@ interface VisualizerSettingsProps {
 export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
   config,
   trackMeta,
+  duration,
   onUpdateConfig,
   onUpdateTrackMeta,
   onOpenExportModal,
   isAudioLoaded,
 }) => {
-  const [activeTab, setActiveTab] = useState<'visualizer' | 'style' | 'track' | 'export'>('visualizer');
+  const [activeTab, setActiveTab] = useState<'visualizer' | 'style' | 'vfx' | 'track' | 'export'>('visualizer');
 
   const presetIcons: Record<VisualizerPreset, React.ReactNode> = {
     'radial-halo': <CircleDot className="w-4 h-4" />,
@@ -53,6 +67,10 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
     'cosmic-particles': <Sparkles className="w-4 h-4" />,
     'vinyl-turntable': <Disc className="w-4 h-4" />,
     'matrix-dots': <Grid className="w-4 h-4" />,
+    'infinity-mirror': <Repeat className="w-4 h-4" />,
+    'cyber-tunnel': <Box className="w-4 h-4" />,
+    'audio-aura': <Radio className="w-4 h-4" />,
+    'fluid-blob': <Zap className="w-4 h-4" />,
   };
 
   const colorThemes: { id: ColorThemePreset; label: string; primary: string; secondary: string }[] = [
@@ -72,7 +90,7 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
           type="button"
           onClick={() => setActiveTab('visualizer')}
           className={cn(
-            'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
+            'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
             activeTab === 'visualizer'
               ? 'bg-white text-black font-semibold'
               : 'text-text-secondary hover:text-white hover:bg-surface'
@@ -86,42 +104,56 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
           type="button"
           onClick={() => setActiveTab('style')}
           className={cn(
-            'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
+            'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
             activeTab === 'style'
               ? 'bg-white text-black font-semibold'
               : 'text-text-secondary hover:text-white hover:bg-surface'
           )}
         >
           <Palette className="w-3.5 h-3.5" />
-          Style & Colors
+          Style & Scene
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('vfx')}
+          className={cn(
+            'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
+            activeTab === 'vfx'
+              ? 'bg-white text-black font-semibold'
+              : 'text-text-secondary hover:text-white hover:bg-surface'
+          )}
+        >
+          <Film className="w-3.5 h-3.5" />
+          Cinematic VFX
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('track')}
           className={cn(
-            'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
+            'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
             activeTab === 'track'
               ? 'bg-white text-black font-semibold'
               : 'text-text-secondary hover:text-white hover:bg-surface'
           )}
         >
           <Type className="w-3.5 h-3.5" />
-          Track Info
+          Track & Lyrics
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('export')}
           className={cn(
-            'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
+            'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
             activeTab === 'export'
               ? 'bg-violet-500 text-white font-semibold'
               : 'text-violet-300 hover:text-white hover:bg-violet-500/10'
           )}
         >
           <Video className="w-3.5 h-3.5" />
-          Export Video
+          Export
         </button>
       </div>
 
@@ -129,29 +161,33 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
       {activeTab === 'visualizer' && (
         <div className="flex flex-col gap-4 animate-fade-in">
           <div>
-            <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono mb-2.5 block">
-              Visualizer Engine
-            </label>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div className="flex items-center justify-between mb-2">
+              <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono">
+                Visualizer Engine ({PRESET_OPTIONS.length} Available)
+              </label>
+              <span className="text-[10px] text-violet-400 font-mono">Real-time FFT</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
               {PRESET_OPTIONS.map((preset) => (
                 <button
                   key={preset.id}
                   type="button"
-                  onClick={() => onUpdateConfig({ preset: preset.id as VisualizerPreset })}
+                  onClick={() => onUpdateConfig({ preset: preset.id })}
                   className={cn(
-                    'flex flex-col items-start p-3 rounded-xl border text-left transition-all',
+                    'flex flex-col items-start p-2.5 rounded-xl border text-left transition-all',
                     config.preset === preset.id
-                      ? 'bg-surface border-white/40 shadow-sm'
+                      ? 'bg-surface border-white/50 shadow-sm'
                       : 'bg-surface/50 border-border/60 hover:border-border hover:bg-surface'
                   )}
                 >
-                  <div className="flex items-center gap-2 mb-1">
+                  <div className="flex items-center gap-1.5 mb-0.5">
                     <span className={cn(config.preset === preset.id ? 'text-white' : 'text-text-muted')}>
-                      {presetIcons[preset.id as VisualizerPreset]}
+                      {presetIcons[preset.id]}
                     </span>
-                    <span className="text-xs font-medium text-white">{preset.label}</span>
+                    <span className="text-xs font-medium text-white truncate">{preset.label}</span>
                   </div>
-                  <span className="text-[10px] text-text-muted leading-tight">{preset.desc}</span>
+                  <span className="text-[10px] text-text-muted leading-tight truncate w-full">{preset.desc}</span>
                 </button>
               ))}
             </div>
@@ -209,7 +245,7 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
 
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-text-secondary">Vinyl / Disc Spin Speed</span>
+                <span className="text-text-secondary">Disc / Spin Speed</span>
                 <span className="font-mono text-text-muted">{config.spinSpeed.toFixed(1)}x</span>
               </div>
               <input
@@ -226,10 +262,59 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
         </div>
       )}
 
-      {/* TAB 2: STYLE, ASPECT RATIO & COLOR PALETTES */}
+      {/* TAB 2: STYLE, SCENE & ANIMATED BACKGROUNDS */}
       {activeTab === 'style' && (
-        <div className="flex flex-col gap-5 animate-fade-in">
-          {/* Aspect Ratio */}
+        <div className="flex flex-col gap-4 animate-fade-in">
+          {/* Animated Background Style */}
+          <div>
+            <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono mb-2 block">
+              Animated Background Theme
+            </label>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {BACKGROUND_STYLES.map((bg) => (
+                <button
+                  key={bg.id}
+                  type="button"
+                  onClick={() => onUpdateConfig({ backgroundStyle: bg.id })}
+                  className={cn(
+                    'p-2.5 rounded-xl border text-left transition-all',
+                    config.backgroundStyle === bg.id
+                      ? 'bg-surface border-white/50 text-white shadow-sm'
+                      : 'bg-surface/50 border-border/60 text-text-muted hover:text-white'
+                  )}
+                >
+                  <div className="text-xs font-semibold">{bg.label}</div>
+                  <div className="text-[10px] text-text-muted truncate">{bg.desc}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Cover Art Presentation Mode */}
+          <div>
+            <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono mb-2 block">
+              Artwork Presentation Mode
+            </label>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {COVER_MODES.map((mode) => (
+                <button
+                  key={mode.id}
+                  type="button"
+                  onClick={() => onUpdateConfig({ coverMode: mode.id })}
+                  className={cn(
+                    'p-2 rounded-xl border text-center transition-all',
+                    config.coverMode === mode.id
+                      ? 'bg-surface border-white/50 text-white'
+                      : 'bg-surface/50 border-border/60 text-text-muted hover:text-white'
+                  )}
+                >
+                  <div className="text-xs font-medium">{mode.label}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Social Media Aspect Ratio */}
           <div>
             <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono mb-2 block">
               Social Media Aspect Ratio
@@ -254,7 +339,7 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
             </div>
           </div>
 
-          {/* Color Themes */}
+          {/* Color Palettes */}
           <div>
             <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono mb-2 block">
               Color Palette
@@ -266,15 +351,15 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
                   type="button"
                   onClick={() => onUpdateConfig({ themePreset: th.id })}
                   className={cn(
-                    'flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all',
+                    'flex items-center gap-2 p-2 rounded-xl border text-left transition-all',
                     config.themePreset === th.id
                       ? 'bg-surface border-white/40 shadow-sm'
                       : 'bg-surface/50 border-border/60 hover:bg-surface'
                   )}
                 >
                   <div className="flex -space-x-1">
-                    <div className="w-4 h-4 rounded-full border border-black" style={{ backgroundColor: th.primary }} />
-                    <div className="w-4 h-4 rounded-full border border-black" style={{ backgroundColor: th.secondary }} />
+                    <div className="w-3.5 h-3.5 rounded-full border border-black" style={{ backgroundColor: th.primary }} />
+                    <div className="w-3.5 h-3.5 rounded-full border border-black" style={{ backgroundColor: th.secondary }} />
                   </div>
                   <span className="text-xs font-medium text-white">{th.label}</span>
                 </button>
@@ -282,14 +367,14 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
             </div>
 
             {config.themePreset === 'custom' && (
-              <div className="flex gap-4 mt-3 p-3 bg-surface rounded-xl border border-border">
+              <div className="flex gap-4 mt-2 p-2.5 bg-surface rounded-xl border border-border">
                 <div className="flex items-center gap-2">
                   <label className="text-xs text-text-muted">Primary:</label>
                   <input
                     type="color"
                     value={config.customPrimary}
                     onChange={(e) => onUpdateConfig({ customPrimary: e.target.value })}
-                    className="w-7 h-7 rounded border-none cursor-pointer bg-transparent"
+                    className="w-6 h-6 rounded border-none cursor-pointer bg-transparent"
                   />
                 </div>
                 <div className="flex items-center gap-2">
@@ -298,46 +383,81 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
                     type="color"
                     value={config.customSecondary}
                     onChange={(e) => onUpdateConfig({ customSecondary: e.target.value })}
-                    className="w-7 h-7 rounded border-none cursor-pointer bg-transparent"
+                    className="w-6 h-6 rounded border-none cursor-pointer bg-transparent"
                   />
                 </div>
               </div>
             )}
           </div>
+        </div>
+      )}
 
-          {/* Cover Art Presentation Mode */}
-          <div>
-            <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono mb-2 block">
-              Cover Art Presentation
+      {/* TAB 3: CINEMATIC VFX */}
+      {activeTab === 'vfx' && (
+        <div className="flex flex-col gap-4 animate-fade-in">
+          <div className="p-3.5 rounded-xl bg-violet-500/10 border border-violet-500/30 text-xs text-violet-300">
+            Cinematic VFX render in real-time on your canvas, reacting to live frequency transients and bass hits!
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <label className="flex items-start gap-3 p-3 rounded-xl bg-surface border border-border cursor-pointer hover:border-border-hover transition-colors">
+              <input
+                type="checkbox"
+                checked={config.bassShake}
+                onChange={(e) => onUpdateConfig({ bassShake: e.target.checked })}
+                className="mt-1 rounded border-border accent-violet-500"
+              />
+              <div className="flex flex-col">
+                <span className="text-xs font-semibold text-white flex items-center gap-1.5">
+                  <Camera className="w-3.5 h-3.5 text-violet-400" />
+                  Bass Punch / Camera Shake
+                </span>
+                <span className="text-[11px] text-text-muted">
+                  Triggers an elastic dynamic camera zoom punch on heavy 808 sub-bass drops and kick transients.
+                </span>
+              </div>
             </label>
-            <div className="grid grid-cols-3 gap-2">
-              {(
-                [
-                  { id: 'card', label: 'Glass Card' },
-                  { id: 'circle', label: 'Circular Disc' },
-                  { id: 'backdrop', label: 'Backdrop Only' },
-                ] as const
-              ).map((mode) => (
-                <button
-                  key={mode.id}
-                  type="button"
-                  onClick={() => onUpdateConfig({ coverMode: mode.id as CoverMode })}
-                  className={cn(
-                    'p-2 rounded-xl border text-center text-xs font-medium transition-all',
-                    config.coverMode === mode.id
-                      ? 'bg-surface border-white/40 text-white'
-                      : 'bg-surface/50 border-border/60 text-text-muted hover:text-white'
-                  )}
-                >
-                  {mode.label}
-                </button>
-              ))}
-            </div>
+
+            <label className="flex items-start gap-3 p-3 rounded-xl bg-surface border border-border cursor-pointer hover:border-border-hover transition-colors">
+              <input
+                type="checkbox"
+                checked={config.lensFlares}
+                onChange={(e) => onUpdateConfig({ lensFlares: e.target.checked })}
+                className="mt-1 rounded border-border accent-violet-500"
+              />
+              <div className="flex flex-col">
+                <span className="text-xs font-semibold text-white flex items-center gap-1.5">
+                  <Sun className="w-3.5 h-3.5 text-amber-400" />
+                  Anamorphic Lens Flares
+                </span>
+                <span className="text-[11px] text-text-muted">
+                  Generates horizontal cinematic glowing light streaks that sweep across the frame on vocal peaks.
+                </span>
+              </div>
+            </label>
+
+            <label className="flex items-start gap-3 p-3 rounded-xl bg-surface border border-border cursor-pointer hover:border-border-hover transition-colors">
+              <input
+                type="checkbox"
+                checked={config.crtScanlines}
+                onChange={(e) => onUpdateConfig({ crtScanlines: e.target.checked })}
+                className="mt-1 rounded border-border accent-violet-500"
+              />
+              <div className="flex flex-col">
+                <span className="text-xs font-semibold text-white flex items-center gap-1.5">
+                  <Tv className="w-3.5 h-3.5 text-cyan-400" />
+                  Retro CRT Scanlines
+                </span>
+                <span className="text-[11px] text-text-muted">
+                  Applies an authentic retro analog television / synthwave scanline raster overlay.
+                </span>
+              </div>
+            </label>
           </div>
         </div>
       )}
 
-      {/* TAB 3: TRACK METADATA & TYPOGRAPHY */}
+      {/* TAB 4: TRACK METADATA & LIVE LYRICS */}
       {activeTab === 'track' && (
         <div className="flex flex-col gap-4 animate-fade-in">
           <Input
@@ -362,38 +482,17 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
             />
           </div>
 
-          {/* Font Family Selection */}
-          <div>
-            <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono mb-2 block">
-              Typography Style
-            </label>
-            <div className="grid grid-cols-3 gap-2">
-              {(
-                [
-                  { id: 'sans', label: 'Inter Sans', font: 'font-sans' },
-                  { id: 'mono', label: 'Modern Mono', font: 'font-mono' },
-                  { id: 'serif', label: 'Luxury Serif', font: 'font-serif' },
-                ] as const
-              ).map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => onUpdateTrackMeta({ fontFamily: f.id })}
-                  className={cn(
-                    'p-2.5 rounded-xl border text-center transition-all',
-                    f.font,
-                    trackMeta.fontFamily === f.id
-                      ? 'bg-surface border-white/50 text-white'
-                      : 'bg-surface/50 border-border/60 text-text-muted hover:text-white'
-                  )}
-                >
-                  <span className="text-xs">{f.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
+          {/* Live Lyrics Editor */}
+          <LyricsEditor
+            showLyrics={config.showLyrics}
+            lyricsRawText={config.lyricsRawText}
+            duration={duration}
+            onUpdateLyrics={(raw, parsed, show) =>
+              onUpdateConfig({ lyricsRawText: raw, lyrics: parsed, showLyrics: show })
+            }
+          />
 
-          {/* Toggles */}
+          {/* Typography & Toggles */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-border/40">
             <label className="flex items-center gap-2 cursor-pointer text-xs text-text-secondary">
               <input
@@ -428,7 +527,7 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
         </div>
       )}
 
-      {/* TAB 4: VIDEO EXPORT */}
+      {/* TAB 5: VIDEO EXPORT */}
       {activeTab === 'export' && (
         <div className="flex flex-col gap-4 animate-fade-in">
           <div className="p-4 rounded-xl bg-violet-500/10 border border-violet-500/30">
@@ -447,12 +546,24 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
               <span className="text-white font-semibold">{config.aspectRatio}</span>
             </div>
             <div className="flex justify-between text-xs text-text-muted font-mono">
-              <span>Selected Engine:</span>
+              <span>Active Engine:</span>
               <span className="text-white font-semibold">{config.preset}</span>
             </div>
             <div className="flex justify-between text-xs text-text-muted font-mono">
-              <span>Output Format:</span>
-              <span className="text-emerald-400 font-semibold">WebM / MP4 (Synced Stereo Audio)</span>
+              <span>Background Style:</span>
+              <span className="text-white font-semibold">{config.backgroundStyle}</span>
+            </div>
+            <div className="flex justify-between text-xs text-text-muted font-mono">
+              <span>VFX Active:</span>
+              <span className="text-white font-semibold">
+                {[
+                  config.bassShake ? 'Bass Shake' : null,
+                  config.lensFlares ? 'Lens Flares' : null,
+                  config.crtScanlines ? 'Scanlines' : null,
+                ]
+                  .filter(Boolean)
+                  .join(', ') || 'Clean'}
+              </span>
             </div>
           </div>
 

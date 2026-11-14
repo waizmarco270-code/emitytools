@@ -13,6 +13,9 @@ interface VideoExportModalProps {
   audioSourceNode: MediaElementAudioSourceNode | null;
   duration: number;
   trackTitle: string;
+  trimStart?: number;
+  trimEnd?: number;
+  isTrimEnabled?: boolean;
 }
 
 export const VideoExportModal: React.FC<VideoExportModalProps> = ({
@@ -24,8 +27,13 @@ export const VideoExportModal: React.FC<VideoExportModalProps> = ({
   audioSourceNode,
   duration,
   trackTitle,
+  trimStart = 0,
+  trimEnd = 30,
+  isTrimEnabled = false,
 }) => {
-  const [exportMode, setExportMode] = useState<'short15' | 'short30' | 'full'>('short30');
+  const [exportMode, setExportMode] = useState<'trimmed' | 'short15' | 'short30' | 'full'>(
+    isTrimEnabled ? 'trimmed' : 'short30'
+  );
   const [fps, setFps] = useState<30 | 60>(30);
   const [isRecording, setIsRecording] = useState<boolean>(false);
   const [recordProgress, setRecordProgress] = useState<number>(0);
@@ -35,6 +43,12 @@ export const VideoExportModal: React.FC<VideoExportModalProps> = ({
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const recordedChunksRef = useRef<Blob[]>([]);
   const recordIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    if (isTrimEnabled) {
+      setExportMode('trimmed');
+    }
+  }, [isTrimEnabled]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -50,7 +64,15 @@ export const VideoExportModal: React.FC<VideoExportModalProps> = ({
   if (!isOpen) return null;
 
   const targetDuration =
-    exportMode === 'short15' ? Math.min(15, duration) : exportMode === 'short30' ? Math.min(30, duration) : duration;
+    exportMode === 'trimmed' && isTrimEnabled
+      ? Math.max(1, trimEnd - trimStart)
+      : exportMode === 'short15'
+      ? Math.min(15, duration)
+      : exportMode === 'short30'
+      ? Math.min(30, duration)
+      : duration;
+
+  const startOffset = exportMode === 'trimmed' && isTrimEnabled ? trimStart : 0;
 
   const startRecording = async () => {
     const canvas = canvasRef.current;
@@ -118,11 +140,11 @@ export const VideoExportModal: React.FC<VideoExportModalProps> = ({
         if (recordIntervalRef.current) clearInterval(recordIntervalRef.current);
       };
 
-      // Restart audio at beginning for clean recording
-      audio.currentTime = 0;
+      // Restart audio at specified offset
+      audio.currentTime = startOffset;
       await audio.play();
 
-      recorder.start(250); // collect chunks every 250ms
+      recorder.start(250);
 
       const startTime = Date.now();
       recordIntervalRef.current = setInterval(() => {
@@ -197,7 +219,7 @@ export const VideoExportModal: React.FC<VideoExportModalProps> = ({
           </div>
         )}
 
-        {/* Options (visible when not recording and not finished) */}
+        {/* Options */}
         {!isRecording && !recordedBlobUrl && (
           <div className="flex flex-col gap-4">
             <div>
@@ -205,25 +227,56 @@ export const VideoExportModal: React.FC<VideoExportModalProps> = ({
                 Export Duration
               </label>
               <div className="grid grid-cols-3 gap-2">
-                {[
-                  { id: 'short15', label: '15 Seconds', desc: 'Quick Story / Reel' },
-                  { id: 'short30', label: '30 Seconds', desc: 'Shorts & TikTok' },
-                  { id: 'full', label: 'Full Track', desc: `${Math.round(duration)}s total` },
-                ].map((opt) => (
+                {isTrimEnabled && (
                   <button
-                    key={opt.id}
                     type="button"
-                    onClick={() => setExportMode(opt.id as any)}
+                    onClick={() => setExportMode('trimmed')}
                     className={`p-3 rounded-xl border text-left transition-all ${
-                      exportMode === opt.id
+                      exportMode === 'trimmed'
                         ? 'bg-surface border-white/50 text-white shadow-sm'
                         : 'bg-surface/50 border-border text-text-muted hover:text-white'
                     }`}
                   >
-                    <div className="text-xs font-semibold">{opt.label}</div>
-                    <div className="text-[10px] text-text-muted truncate">{opt.desc}</div>
+                    <div className="text-xs font-semibold">Trimmed Clip</div>
+                    <div className="text-[10px] text-text-muted truncate">{Math.round(targetDuration)}s range</div>
                   </button>
-                ))}
+                )}
+                <button
+                  type="button"
+                  onClick={() => setExportMode('short15')}
+                  className={`p-3 rounded-xl border text-left transition-all ${
+                    exportMode === 'short15'
+                      ? 'bg-surface border-white/50 text-white shadow-sm'
+                      : 'bg-surface/50 border-border text-text-muted hover:text-white'
+                  }`}
+                >
+                  <div className="text-xs font-semibold">15 Seconds</div>
+                  <div className="text-[10px] text-text-muted truncate">Story & Reel</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setExportMode('short30')}
+                  className={`p-3 rounded-xl border text-left transition-all ${
+                    exportMode === 'short30'
+                      ? 'bg-surface border-white/50 text-white shadow-sm'
+                      : 'bg-surface/50 border-border text-text-muted hover:text-white'
+                  }`}
+                >
+                  <div className="text-xs font-semibold">30 Seconds</div>
+                  <div className="text-[10px] text-text-muted truncate">Shorts & TikTok</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setExportMode('full')}
+                  className={`p-3 rounded-xl border text-left transition-all ${
+                    exportMode === 'full'
+                      ? 'bg-surface border-white/50 text-white shadow-sm'
+                      : 'bg-surface/50 border-border text-text-muted hover:text-white'
+                  }`}
+                >
+                  <div className="text-xs font-semibold">Full Track</div>
+                  <div className="text-[10px] text-text-muted truncate">{Math.round(duration)}s total</div>
+                </button>
               </div>
             </div>
 
@@ -283,7 +336,6 @@ export const VideoExportModal: React.FC<VideoExportModalProps> = ({
               </p>
             </div>
 
-            {/* Progress bar */}
             <div className="w-full h-2 bg-surface rounded-full overflow-hidden border border-border">
               <div
                 className="h-full bg-gradient-to-r from-violet-500 to-indigo-500 transition-all duration-200"

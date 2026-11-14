@@ -199,3 +199,4 @@ export const AudioControls: React.FC<AudioControlsProps> = ({
     </div>
   );
 };
+
