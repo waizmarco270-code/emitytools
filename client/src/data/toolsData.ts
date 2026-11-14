@@ -2,6 +2,12 @@ import { ToolMetadata, CategoryInfo } from '../types';
 
 export const CATEGORIES: CategoryInfo[] = [
   {
+    name: 'Audio & Video',
+    slug: 'audio-video',
+    description: 'Transform music into video with real-time audio visualizers and social-ready layouts.',
+    iconName: 'Music',
+  },
+  {
     name: 'Documents',
     slug: 'documents',
     description: 'Merge, split, compress, and organize your PDF files with high privacy and precision.',
@@ -40,6 +46,34 @@ export const CATEGORIES: CategoryInfo[] = [
 ];
 
 export const TOOLS: ToolMetadata[] = [
+  {
+    id: 'audio-visualizer',
+    name: 'EmityWave Studio',
+    slug: 'audio-visualizer',
+    description: 'Convert MP3 music into animated videos with custom album covers, live soundwaves, and visualizers.',
+    longDescription: 'Advanced audio-to-video studio designed for music artists, producers, and creators. Upload your MP3/audio and album artwork, choose from 6 real-time audio visualizers (Radial Halo, Linear Spectrum, Neon Waves, Vinyl Turntable), customize color palettes and social aspect ratios (16:9, 9:16, 1:1), and export full HD video directly in your browser with zero server uploads.',
+    category: 'Audio & Video',
+    iconName: 'Music',
+    isPopular: true,
+    status: 'available',
+    badge: 'Legendary',
+    colorTheme: {
+      primary: '#8B5CF6',
+      badgeClass: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+      iconClass: 'bg-violet-500/15 text-violet-400 border-violet-500/30 group-hover:bg-violet-500 group-hover:text-white',
+      borderHoverClass: 'hover:border-violet-500/40 hover:shadow-[0_0_35px_rgba(139,92,246,0.18)]',
+      glowGradient: 'from-violet-500/15 via-violet-500/5 to-transparent',
+    },
+    features: [
+      '6 Dynamic Visualizer Engines: Radial Halo, Linear Bars, Neon Waveform, Cosmic Particles, Vinyl Player & Matrix Dots',
+      'Custom Cover Art with Glass Card, Circular Spinning Disc & Blurred Backdrop modes',
+      'Social-Ready Aspect Ratios: 16:9 Landscape (YouTube), 9:16 Vertical (Reels/Shorts/TikTok), 1:1 Square',
+      'Live Audio Frequency Analyzer with real-time kick detection and reactive glow',
+      'Editable Song Title, Artist Name, live progress bar & duration timestamp',
+      '100% Client-Side Full HD Video Export with synced stereo audio and zero cloud upload'
+    ],
+    privacyNote: '100% Client-side processing. Your audio tracks and artwork never leave your browser.'
+  },
   {
     id: 'pdf-toolkit',
     name: 'PDF Toolkit',

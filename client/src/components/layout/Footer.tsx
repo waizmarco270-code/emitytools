@@ -57,6 +57,16 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link href="/tools/audio-visualizer" className="hover:text-violet-400 transition-colors font-medium">
+                  EmityWave Studio
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/waizcipher" className="hover:text-indigo-400 transition-colors font-medium">
+                  WaizCipher
+                </Link>
+              </li>
+              <li>
                 <Link href="/tools/pdf-toolkit" className="hover:text-white transition-colors">
                   PDF Toolkit
                 </Link>

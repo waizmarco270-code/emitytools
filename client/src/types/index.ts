@@ -1,4 +1,5 @@
 export type ToolCategory =
+  | 'Audio & Video'
   | 'Documents'
   | 'Images'
   | 'Productivity'

@@ -83,9 +83,11 @@ export const HomePage: React.FC = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
               <span>EmityTools Suite</span>
               <span className="text-text-muted">•</span>
-              <span className="text-white font-medium">12 Production Tools</span>
+              <span className="text-white font-medium">13 Production Tools</span>
               <span className="text-text-muted">•</span>
-              <span className="text-violet-400 font-mono">WaizCipher Engine</span>
+              <span className="text-violet-400 font-mono">EmityWave Studio</span>
+              <span className="text-text-muted">•</span>
+              <span className="text-indigo-400 font-mono">WaizCipher Engine</span>
             </div>
 
             {/* Headline */}
@@ -148,7 +150,7 @@ export const HomePage: React.FC = () => {
               {/* Quick tags below search */}
               <div className="mt-3 flex items-center justify-center flex-wrap gap-2 text-xs text-text-muted">
                 <span>Quick search:</span>
-                {['WaizCipher', 'QR Scanner', 'PDF Toolkit', 'Invoice Generator', 'GST Calculator'].map(
+                {['EmityWave Studio', 'WaizCipher', 'QR Scanner', 'PDF Toolkit', 'Invoice Generator'].map(
                   (tag) => (
                     <button
                       key={tag}

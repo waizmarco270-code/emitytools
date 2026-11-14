@@ -1,0 +1,474 @@
+'use client';
+
+import React, { useState } from 'react';
+import {
+  Sliders,
+  Palette,
+  Layout,
+  Type,
+  Video,
+  Disc,
+  Sparkles,
+  Waves,
+  BarChart2,
+  CircleDot,
+  Grid,
+} from 'lucide-react';
+import {
+  VisualizerConfig,
+  TrackMeta,
+  VisualizerPreset,
+  AspectRatio,
+  CoverMode,
+  ColorThemePreset,
+} from './types';
+import { PRESET_OPTIONS, ASPECT_RATIOS } from './themePresets';
+import { Button } from '../../common/Button';
+import { Input } from '../../common/Input';
+import { cn } from '../../../utils/cn';
+
+interface VisualizerSettingsProps {
+  config: VisualizerConfig;
+  trackMeta: TrackMeta;
+  onUpdateConfig: (updates: Partial<VisualizerConfig>) => void;
+  onUpdateTrackMeta: (updates: Partial<TrackMeta>) => void;
+  onOpenExportModal: () => void;
+  isAudioLoaded: boolean;
+}
+
+export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
+  config,
+  trackMeta,
+  onUpdateConfig,
+  onUpdateTrackMeta,
+  onOpenExportModal,
+  isAudioLoaded,
+}) => {
+  const [activeTab, setActiveTab] = useState<'visualizer' | 'style' | 'track' | 'export'>('visualizer');
+
+  const presetIcons: Record<VisualizerPreset, React.ReactNode> = {
+    'radial-halo': <CircleDot className="w-4 h-4" />,
+    'linear-bars': <BarChart2 className="w-4 h-4" />,
+    'neon-oscilloscope': <Waves className="w-4 h-4" />,
+    'cosmic-particles': <Sparkles className="w-4 h-4" />,
+    'vinyl-turntable': <Disc className="w-4 h-4" />,
+    'matrix-dots': <Grid className="w-4 h-4" />,
+  };
+
+  const colorThemes: { id: ColorThemePreset; label: string; primary: string; secondary: string }[] = [
+    { id: 'monochrome', label: 'Monochrome', primary: '#FFFFFF', secondary: '#71717A' },
+    { id: 'violet', label: 'Emity Violet', primary: '#C084FC', secondary: '#818CF8' },
+    { id: 'cyberpunk', label: 'Cyberpunk', primary: '#22D3EE', secondary: '#F472B6' },
+    { id: 'sunset', label: 'Sunset Gold', primary: '#FBBF24', secondary: '#F87171' },
+    { id: 'emerald', label: 'Emerald Mint', primary: '#34D399', secondary: '#2DD4BF' },
+    { id: 'custom', label: 'Custom Accent', primary: config.customPrimary, secondary: config.customSecondary },
+  ];
+
+  return (
+    <div className="w-full bg-surface-elevated/70 border border-border/90 rounded-2xl p-5 backdrop-blur-xl shadow-xl flex flex-col gap-5">
+      {/* Tab Navigation */}
+      <div className="flex border-b border-border/80 pb-2 gap-1 overflow-x-auto no-scrollbar">
+        <button
+          type="button"
+          onClick={() => setActiveTab('visualizer')}
+          className={cn(
+            'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
+            activeTab === 'visualizer'
+              ? 'bg-white text-black font-semibold'
+              : 'text-text-secondary hover:text-white hover:bg-surface'
+          )}
+        >
+          <Sliders className="w-3.5 h-3.5" />
+          Engine
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('style')}
+          className={cn(
+            'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
+            activeTab === 'style'
+              ? 'bg-white text-black font-semibold'
+              : 'text-text-secondary hover:text-white hover:bg-surface'
+          )}
+        >
+          <Palette className="w-3.5 h-3.5" />
+          Style & Colors
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('track')}
+          className={cn(
+            'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
+            activeTab === 'track'
+              ? 'bg-white text-black font-semibold'
+              : 'text-text-secondary hover:text-white hover:bg-surface'
+          )}
+        >
+          <Type className="w-3.5 h-3.5" />
+          Track Info
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('export')}
+          className={cn(
+            'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
+            activeTab === 'export'
+              ? 'bg-violet-500 text-white font-semibold'
+              : 'text-violet-300 hover:text-white hover:bg-violet-500/10'
+          )}
+        >
+          <Video className="w-3.5 h-3.5" />
+          Export Video
+        </button>
+      </div>
+
+      {/* TAB 1: VISUALIZER ENGINE & PRESETS */}
+      {activeTab === 'visualizer' && (
+        <div className="flex flex-col gap-4 animate-fade-in">
+          <div>
+            <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono mb-2.5 block">
+              Visualizer Engine
+            </label>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {PRESET_OPTIONS.map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => onUpdateConfig({ preset: preset.id as VisualizerPreset })}
+                  className={cn(
+                    'flex flex-col items-start p-3 rounded-xl border text-left transition-all',
+                    config.preset === preset.id
+                      ? 'bg-surface border-white/40 shadow-sm'
+                      : 'bg-surface/50 border-border/60 hover:border-border hover:bg-surface'
+                  )}
+                >
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className={cn(config.preset === preset.id ? 'text-white' : 'text-text-muted')}>
+                      {presetIcons[preset.id as VisualizerPreset]}
+                    </span>
+                    <span className="text-xs font-medium text-white">{preset.label}</span>
+                  </div>
+                  <span className="text-[10px] text-text-muted leading-tight">{preset.desc}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Sensitivity & Reactivity Sliders */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-border/40">
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="text-text-secondary">Frequency Sensitivity</span>
+                <span className="font-mono text-text-muted">{config.sensitivity.toFixed(1)}x</span>
+              </div>
+              <input
+                type="range"
+                min={0.5}
+                max={2.5}
+                step={0.1}
+                value={config.sensitivity}
+                onChange={(e) => onUpdateConfig({ sensitivity: parseFloat(e.target.value) })}
+                className="w-full h-1.5 bg-surface border border-border rounded-lg accent-white cursor-pointer"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="text-text-secondary">Bass Pulse Intensity</span>
+                <span className="font-mono text-text-muted">{config.pulseIntensity.toFixed(1)}x</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={2.0}
+                step={0.1}
+                value={config.pulseIntensity}
+                onChange={(e) => onUpdateConfig({ pulseIntensity: parseFloat(e.target.value) })}
+                className="w-full h-1.5 bg-surface border border-border rounded-lg accent-white cursor-pointer"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="text-text-secondary">Spectrum Bar Count</span>
+                <span className="font-mono text-text-muted">{config.barCount} bars</span>
+              </div>
+              <input
+                type="range"
+                min={32}
+                max={128}
+                step={8}
+                value={config.barCount}
+                onChange={(e) => onUpdateConfig({ barCount: parseInt(e.target.value) })}
+                className="w-full h-1.5 bg-surface border border-border rounded-lg accent-white cursor-pointer"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="text-text-secondary">Vinyl / Disc Spin Speed</span>
+                <span className="font-mono text-text-muted">{config.spinSpeed.toFixed(1)}x</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={2.0}
+                step={0.1}
+                value={config.spinSpeed}
+                onChange={(e) => onUpdateConfig({ spinSpeed: parseFloat(e.target.value) })}
+                className="w-full h-1.5 bg-surface border border-border rounded-lg accent-white cursor-pointer"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: STYLE, ASPECT RATIO & COLOR PALETTES */}
+      {activeTab === 'style' && (
+        <div className="flex flex-col gap-5 animate-fade-in">
+          {/* Aspect Ratio */}
+          <div>
+            <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono mb-2 block">
+              Social Media Aspect Ratio
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              {ASPECT_RATIOS.map((ratio) => (
+                <button
+                  key={ratio.id}
+                  type="button"
+                  onClick={() => onUpdateConfig({ aspectRatio: ratio.id as AspectRatio })}
+                  className={cn(
+                    'p-2.5 rounded-xl border text-left transition-all',
+                    config.aspectRatio === ratio.id
+                      ? 'bg-surface border-white/50 text-white shadow-sm'
+                      : 'bg-surface/50 border-border/60 text-text-muted hover:text-white'
+                  )}
+                >
+                  <div className="text-xs font-semibold">{ratio.id}</div>
+                  <div className="text-[10px] text-text-muted truncate">{ratio.desc.split('(')[0]}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Color Themes */}
+          <div>
+            <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono mb-2 block">
+              Color Palette
+            </label>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {colorThemes.map((th) => (
+                <button
+                  key={th.id}
+                  type="button"
+                  onClick={() => onUpdateConfig({ themePreset: th.id })}
+                  className={cn(
+                    'flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all',
+                    config.themePreset === th.id
+                      ? 'bg-surface border-white/40 shadow-sm'
+                      : 'bg-surface/50 border-border/60 hover:bg-surface'
+                  )}
+                >
+                  <div className="flex -space-x-1">
+                    <div className="w-4 h-4 rounded-full border border-black" style={{ backgroundColor: th.primary }} />
+                    <div className="w-4 h-4 rounded-full border border-black" style={{ backgroundColor: th.secondary }} />
+                  </div>
+                  <span className="text-xs font-medium text-white">{th.label}</span>
+                </button>
+              ))}
+            </div>
+
+            {config.themePreset === 'custom' && (
+              <div className="flex gap-4 mt-3 p-3 bg-surface rounded-xl border border-border">
+                <div className="flex items-center gap-2">
+                  <label className="text-xs text-text-muted">Primary:</label>
+                  <input
+                    type="color"
+                    value={config.customPrimary}
+                    onChange={(e) => onUpdateConfig({ customPrimary: e.target.value })}
+                    className="w-7 h-7 rounded border-none cursor-pointer bg-transparent"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <label className="text-xs text-text-muted">Secondary:</label>
+                  <input
+                    type="color"
+                    value={config.customSecondary}
+                    onChange={(e) => onUpdateConfig({ customSecondary: e.target.value })}
+                    className="w-7 h-7 rounded border-none cursor-pointer bg-transparent"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Cover Art Presentation Mode */}
+          <div>
+            <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono mb-2 block">
+              Cover Art Presentation
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              {(
+                [
+                  { id: 'card', label: 'Glass Card' },
+                  { id: 'circle', label: 'Circular Disc' },
+                  { id: 'backdrop', label: 'Backdrop Only' },
+                ] as const
+              ).map((mode) => (
+                <button
+                  key={mode.id}
+                  type="button"
+                  onClick={() => onUpdateConfig({ coverMode: mode.id as CoverMode })}
+                  className={cn(
+                    'p-2 rounded-xl border text-center text-xs font-medium transition-all',
+                    config.coverMode === mode.id
+                      ? 'bg-surface border-white/40 text-white'
+                      : 'bg-surface/50 border-border/60 text-text-muted hover:text-white'
+                  )}
+                >
+                  {mode.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: TRACK METADATA & TYPOGRAPHY */}
+      {activeTab === 'track' && (
+        <div className="flex flex-col gap-4 animate-fade-in">
+          <Input
+            label="Song Title"
+            value={trackMeta.title}
+            onChange={(e) => onUpdateTrackMeta({ title: e.target.value })}
+            placeholder="e.g. Midnight City"
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Input
+              label="Artist Name"
+              value={trackMeta.artist}
+              onChange={(e) => onUpdateTrackMeta({ artist: e.target.value })}
+              placeholder="e.g. WaizMarco"
+            />
+            <Input
+              label="Album / Tagline"
+              value={trackMeta.album}
+              onChange={(e) => onUpdateTrackMeta({ album: e.target.value })}
+              placeholder="e.g. EmityGate Records"
+            />
+          </div>
+
+          {/* Font Family Selection */}
+          <div>
+            <label className="text-xs font-semibold text-text-primary uppercase tracking-wider font-mono mb-2 block">
+              Typography Style
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              {(
+                [
+                  { id: 'sans', label: 'Inter Sans', font: 'font-sans' },
+                  { id: 'mono', label: 'Modern Mono', font: 'font-mono' },
+                  { id: 'serif', label: 'Luxury Serif', font: 'font-serif' },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => onUpdateTrackMeta({ fontFamily: f.id })}
+                  className={cn(
+                    'p-2.5 rounded-xl border text-center transition-all',
+                    f.font,
+                    trackMeta.fontFamily === f.id
+                      ? 'bg-surface border-white/50 text-white'
+                      : 'bg-surface/50 border-border/60 text-text-muted hover:text-white'
+                  )}
+                >
+                  <span className="text-xs">{f.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Toggles */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-border/40">
+            <label className="flex items-center gap-2 cursor-pointer text-xs text-text-secondary">
+              <input
+                type="checkbox"
+                checked={trackMeta.showProgressBar}
+                onChange={(e) => onUpdateTrackMeta({ showProgressBar: e.target.checked })}
+                className="rounded border-border accent-violet-500"
+              />
+              Show Audio Progress Bar
+            </label>
+
+            <label className="flex items-center gap-2 cursor-pointer text-xs text-text-secondary">
+              <input
+                type="checkbox"
+                checked={trackMeta.showTimestamp}
+                onChange={(e) => onUpdateTrackMeta({ showTimestamp: e.target.checked })}
+                className="rounded border-border accent-violet-500"
+              />
+              Show Duration Timestamp
+            </label>
+
+            <label className="flex items-center gap-2 cursor-pointer text-xs text-text-secondary">
+              <input
+                type="checkbox"
+                checked={trackMeta.showWatermark}
+                onChange={(e) => onUpdateTrackMeta({ showWatermark: e.target.checked })}
+                className="rounded border-border accent-violet-500"
+              />
+              Show EmityWave Watermark
+            </label>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: VIDEO EXPORT */}
+      {activeTab === 'export' && (
+        <div className="flex flex-col gap-4 animate-fade-in">
+          <div className="p-4 rounded-xl bg-violet-500/10 border border-violet-500/30">
+            <h4 className="text-sm font-semibold text-white mb-1 flex items-center gap-2">
+              <Video className="w-4 h-4 text-violet-400" />
+              100% Client-Side Video Rendering
+            </h4>
+            <p className="text-xs text-text-secondary leading-relaxed">
+              Your audio, cover art, and visualizer are rendered directly inside your browser using hardware-accelerated Canvas & MediaRecorder. No data is ever sent to external cloud servers.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <div className="flex justify-between text-xs text-text-muted font-mono">
+              <span>Target Aspect Ratio:</span>
+              <span className="text-white font-semibold">{config.aspectRatio}</span>
+            </div>
+            <div className="flex justify-between text-xs text-text-muted font-mono">
+              <span>Selected Engine:</span>
+              <span className="text-white font-semibold">{config.preset}</span>
+            </div>
+            <div className="flex justify-between text-xs text-text-muted font-mono">
+              <span>Output Format:</span>
+              <span className="text-emerald-400 font-semibold">WebM / MP4 (Synced Stereo Audio)</span>
+            </div>
+          </div>
+
+          <Button
+            type="button"
+            variant="primary"
+            size="lg"
+            onClick={onOpenExportModal}
+            disabled={!isAudioLoaded}
+            leftIcon={<Video className="w-4 h-4" />}
+            className="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 shadow-lg shadow-violet-500/20"
+          >
+            {isAudioLoaded ? 'Record & Export Video' : 'Load Audio Track First'}
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+};

@@ -13,6 +13,8 @@ import {
   Type,
   Scan,
   Lock,
+  Music,
+  Disc,
   ArrowUpRight,
   Bookmark,
   LucideIcon,
@@ -33,6 +35,8 @@ const iconMap: Record<string, LucideIcon> = {
   Type,
   Scan,
   Lock,
+  Music,
+  Disc,
 };
 
 interface ToolCardProps {
