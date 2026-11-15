@@ -23,6 +23,7 @@ import { AudioControls } from '../../components/tools/audio-visualizer/AudioCont
 import { VisualizerSettings } from '../../components/tools/audio-visualizer/VisualizerSettings';
 import { VideoExportModal } from '../../components/tools/audio-visualizer/VideoExportModal';
 import { AudioTrimmer } from '../../components/tools/audio-visualizer/AudioTrimmer';
+import { TemplateSelector } from '../../components/tools/audio-visualizer/TemplateSelector';
 import { generateDemoBeat } from '../../components/tools/audio-visualizer/demoBeatGenerator';
 import { parseID3Tags } from '../../components/tools/audio-visualizer/id3Reader';
 import {
@@ -357,6 +358,17 @@ export const AudioVisualizerPage: React.FC = () => {
               </p>
             </div>
           </div>
+        </div>
+
+        {/* 1-Click Pro Templates & Custom Presets */}
+        <div className="mb-8">
+          <TemplateSelector
+            currentConfig={config}
+            onApplyTemplate={(templateConfig) => {
+              setConfig((prev) => ({ ...prev, ...templateConfig }));
+              success('Template preset applied!');
+            }}
+          />
         </div>
 
         {/* Main Workstation Layout */}

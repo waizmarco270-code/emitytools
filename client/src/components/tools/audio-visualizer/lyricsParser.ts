@@ -46,3 +46,4 @@ export function parseLrcLyrics(rawText: string, totalDuration: number = 180): Ly
     text,
   }));
 }
+

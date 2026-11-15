@@ -129,3 +129,4 @@ export async function parseID3Tags(file: File): Promise<ID3Metadata> {
 
   return meta;
 }
+

@@ -487,6 +487,8 @@ export const VisualizerSettings: React.FC<VisualizerSettingsProps> = ({
             showLyrics={config.showLyrics}
             lyricsRawText={config.lyricsRawText}
             duration={duration}
+            trackTitle={trackMeta.title}
+            trackArtist={trackMeta.artist}
             onUpdateLyrics={(raw, parsed, show) =>
               onUpdateConfig({ lyricsRawText: raw, lyrics: parsed, showLyrics: show })
             }
