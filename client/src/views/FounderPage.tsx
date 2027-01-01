@@ -31,6 +31,8 @@ export const FounderPage: React.FC = () => {
     },
     sameAs: [
       'https://github.com/waizmarco',
+      'https://instagram.com/waizmarco',
+      'https://x.com/WMonazzum',
     ],
     description:
       'WaizMarco is the founder and creator of EmityTools, an online tools and productivity SaaS platform developed under the parent brand EmityGate.',
@@ -52,8 +54,13 @@ export const FounderPage: React.FC = () => {
         {/* Hero Card */}
         <div className="rounded-3xl bg-surface-elevated border border-border-hover p-6 sm:p-10 shadow-luxury mb-12">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white text-black font-extrabold text-3xl sm:text-4xl flex items-center justify-center shrink-0 shadow-lg">
-              WM
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 shadow-lg ring-2 ring-white/15 bg-black">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/founder.jpg"
+                alt="WaizMarco — Founder & Creator of EmityTools"
+                className="w-full h-full object-cover object-top"
+              />
             </div>
             <div className="flex-1">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs text-text-secondary mb-2">
@@ -79,18 +86,36 @@ export const FounderPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Social Links (factual placeholders) */}
+          {/* Social Links */}
           <div className="mt-8 pt-6 border-t border-white/[0.08] flex flex-wrap items-center gap-3">
+            <a
+              href="https://instagram.com/waizmarco"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-pink-500/15 to-amber-500/15 border border-pink-400/30 hover:border-pink-400/60 hover:text-white text-xs font-medium text-pink-200 transition-colors"
+            >
+              <span>Instagram (@waizmarco)</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://x.com/WMonazzum"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/[0.06] border border-white/15 hover:border-white/40 hover:text-white text-xs font-medium text-text-primary transition-colors"
+            >
+              <span>X (@WMonazzum)</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
             <a
               href="https://github.com/waizmarco"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-surface border border-border hover:border-border-hover hover:text-white text-xs font-medium text-text-secondary transition-colors"
             >
-              <span>GitHub Ecosystem</span>
+              <span>GitHub</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
-            <span className="text-xs text-text-muted px-2">Official Verified Channels</span>
+            <span className="text-xs text-text-muted px-1">Official Verified Channels</span>
           </div>
         </div>
 

@@ -1,3 +1,4 @@
+import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import '@/styles/index.css';
@@ -50,6 +51,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'WaizMarco', url: 'https://emitytools.com/founder' }],
   creator: 'WaizMarco',
   publisher: 'EmityGate',
+  manifest: '/manifest.json',
   icons: {
     icon: [
       { url: '/favicon.ico' },
@@ -104,9 +106,24 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${mono.variable} font-sans bg-[#080808] text-text-primary antialiased min-h-screen selection:bg-white/20 selection:text-white`}
       >
-        <AppShell>{children}</AppShell>
+        <ClerkProvider
+          appearance={{
+            variables: {
+              colorPrimary: '#ffffff',
+              colorBackground: '#111111',
+              borderRadius: '0.75rem',
+            },
+            elements: {
+              card: 'bg-[#111111] border border-white/10 shadow-2xl',
+              formButtonPrimary: 'bg-white text-black hover:bg-neutral-200 font-bold',
+              socialButtonsBlockButton: 'bg-[#181818] border border-white/10 text-white hover:bg-white/10',
+              footerActionLink: 'text-white hover:text-neutral-300',
+            },
+          }}
+        >
+          <AppShell>{children}</AppShell>
+        </ClerkProvider>
       </body>
     </html>
   );
 }
-

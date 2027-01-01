@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useUser } from '@clerk/nextjs';
 import {
   LayoutDashboard,
   Bookmark,
@@ -9,6 +10,10 @@ import {
   ArrowRight,
   ShieldCheck,
   ArrowUpRight,
+  History,
+  RotateCcw,
+  Trash2,
+  Cloud,
 } from 'lucide-react';
 import { TOOLS } from '../../data/toolsData';
 import { SEOHead } from '../../components/seo/SEOHead';
@@ -16,8 +21,16 @@ import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { Badge } from '../../components/common/Badge';
 import { ToolCard } from '../../components/common/ToolCard';
+import {
+  LocalToolSession,
+  ToolHistoryMetadata,
+  clearLocalSession,
+  fetchUserHistoryMetadata,
+  listUserLocalSessions,
+} from '@/lib/sessionStore';
 
 export const DashboardPage: React.FC = () => {
+  const { user: clerkUser } = useUser();
   const [favorites, setFavorites] = useState<string[]>(() => {
     try {
       return JSON.parse(localStorage.getItem('emity_favorites') || '[]');
@@ -26,14 +39,20 @@ export const DashboardPage: React.FC = () => {
     }
   });
 
-  const [user] = useState(() => {
-    try {
-      const stored = localStorage.getItem('emity_auth_user');
-      return stored ? JSON.parse(stored) : { name: 'Guest User', email: 'guest@emitytools.com' };
-    } catch {
-      return { name: 'Guest User', email: 'guest@emitytools.com' };
-    }
-  });
+  const [localSessions, setLocalSessions] = useState<LocalToolSession[]>([]);
+  const [cloudHistory, setCloudHistory] = useState<ToolHistoryMetadata[]>([]);
+
+  useEffect(() => {
+    if (!clerkUser?.id) return;
+    listUserLocalSessions(clerkUser.id).then(setLocalSessions);
+    fetchUserHistoryMetadata(clerkUser.id, 12).then(setCloudHistory);
+  }, [clerkUser?.id]);
+
+  const displayName =
+    clerkUser?.fullName ||
+    clerkUser?.firstName ||
+    clerkUser?.primaryEmailAddress?.emailAddress ||
+    'Guest User';
 
   const handleToggleFavorite = (id: string, e: React.MouseEvent) => {
     e.preventDefault();
@@ -64,7 +83,7 @@ export const DashboardPage: React.FC = () => {
               <span>Workspace Dashboard</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Hello, {user.name}
+              Hello, {displayName}
             </h1>
             <p className="text-xs sm:text-sm text-text-secondary mt-1">
               Manage your saved tools, workspace shortcuts, and plan status.
@@ -119,6 +138,112 @@ export const DashboardPage: React.FC = () => {
             </div>
             <p className="text-[11px] text-text-muted mt-2">Zero cloud file storage</p>
           </Card>
+        </div>
+
+        {/* Resumable Local Sessions & Cloud History Metadata */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+          {/* 1. Local IndexedDB Resumable Sessions */}
+          <div className="p-5 rounded-2xl bg-surface/70 border border-border flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <History className="w-4 h-4 text-sky-400" />
+                <h2 className="text-sm sm:text-base font-bold text-white">
+                  Resumable Local Sessions ({localSessions.length})
+                </h2>
+              </div>
+              <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                On-Device Only
+              </span>
+            </div>
+
+            {localSessions.length === 0 ? (
+              <p className="text-xs text-text-muted py-4 text-center">
+                No interrupted sessions yet. Your active work in tools auto-saves locally so you never lose progress.
+              </p>
+            ) : (
+              <div className="flex flex-col gap-2.5">
+                {localSessions.map((sess) => (
+                  <div
+                    key={sess.key}
+                    className="p-3 rounded-xl bg-background-secondary border border-white/[0.06] flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-white truncate">{sess.toolName}</p>
+                      <p className="text-[11px] text-text-muted truncate">
+                        {sess.fileName ? `${sess.fileName} • ` : ''}
+                        {sess.summary}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1.5 flex-shrink-0">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!clerkUser?.id) return;
+                          await clearLocalSession(clerkUser.id, sess.toolSlug);
+                          setLocalSessions((prev) => prev.filter((x) => x.key !== sess.key));
+                        }}
+                        className="p-1.5 rounded-lg text-text-muted hover:text-rose-400"
+                        title="Discard saved session"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                      <Link
+                        href={`/tools/${sess.toolSlug}`}
+                        className="px-3 py-1.5 rounded-lg bg-white text-black font-bold text-[11px] hover:bg-neutral-200 flex items-center gap-1"
+                      >
+                        <RotateCcw className="w-3 h-3" />
+                        <span>Resume</span>
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* 2. Firestore Metadata Activity History */}
+          <div className="p-5 rounded-2xl bg-surface/70 border border-border flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Cloud className="w-4 h-4 text-amber-400" />
+                <h2 className="text-sm sm:text-base font-bold text-white">
+                  Synced Activity History ({cloudHistory.length})
+                </h2>
+              </div>
+              <span className="text-[10px] font-mono text-text-muted">
+                Metadata Only • Zero Files
+              </span>
+            </div>
+
+            {cloudHistory.length === 0 ? (
+              <p className="text-xs text-text-muted py-4 text-center">
+                Your tool activity metadata (tool name, file name &amp; timestamps) will sync here automatically.
+              </p>
+            ) : (
+              <div className="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1">
+                {cloudHistory.map((item, idx) => (
+                  <Link
+                    key={item.id || idx}
+                    href={`/tools/${item.toolSlug}`}
+                    className="p-2.5 rounded-xl bg-background-secondary hover:bg-white/[0.04] border border-white/[0.06] flex items-center justify-between gap-2 transition-colors"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-white truncate">
+                        {item.toolName} — <span className="text-amber-300">{item.action}</span>
+                      </p>
+                      <p className="text-[11px] text-text-muted truncate">
+                        {item.fileName ? `${item.fileName} • ` : ''}
+                        {item.summary}
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-mono text-text-muted flex-shrink-0">
+                      {new Date(item.updatedAtMs).toLocaleDateString()}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Favorited Tools Section */}

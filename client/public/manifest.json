@@ -1,0 +1,31 @@
+{
+  "name": "EmityTools — Powerful tools. Simpler workflows.",
+  "short_name": "EmityTools",
+  "description": "Discover powerful online tools designed to simplify everyday tasks, save time and help you work smarter. Built with precision by WaizMarco for EmityGate.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["utilities", "productivity", "developer tools"]
+}
+

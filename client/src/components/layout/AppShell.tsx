@@ -3,11 +3,15 @@
 import React, { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
+import { Show } from '@clerk/nextjs';
 import { Navbar } from './Navbar';
 import { MobileBottomNav } from './MobileBottomNav';
 import { Footer } from './Footer';
 import { SearchModal } from './SearchModal';
 import { ToastProvider } from '../common/Toast';
+import { ClerkFirebaseSync } from '../auth/ClerkFirebaseSync';
+import { ToolAccessGuard } from '../auth/ToolAccessGuard';
+import { WorkspaceSidebar } from './WorkspaceSidebar';
 
 // Dynamically import BackgroundSmoke with SSR disabled so it loads smoothly without blocking layout chunks
 const BackgroundSmoke = dynamic(
@@ -21,11 +25,13 @@ interface AppShellProps {
 
 export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const pathname = usePathname();
 
-  // Scroll to top on route changes
+  // Scroll to top & close mobile drawer on route changes
   useEffect(() => {
     window.scrollTo(0, 0);
+    setIsMobileSidebarOpen(false);
   }, [pathname]);
 
   // Global Cmd+K / Ctrl+K keyboard shortcut
@@ -42,20 +48,32 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
   return (
     <ToastProvider>
+      <ClerkFirebaseSync />
       <div className="relative min-h-screen flex flex-col bg-[#080808] text-text-primary selection:bg-white/20 selection:text-white">
-        {/* Luxury Atmospheric Smoke & Mist Layer (z-0 on top of dark base) */}
+        {/* Luxury Atmospheric Smoke & Mist Layer */}
         <BackgroundSmoke />
 
-        {/* Top Navbar */}
-        <Navbar onOpenSearch={() => setIsSearchOpen(true)} />
+        {/* Clean Top Navbar */}
+        <Navbar
+          onOpenSearch={() => setIsSearchOpen(true)}
+          onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
+        />
 
-        {/* Main Content Area */}
-        <main className="relative z-10 flex-1 safe-pb sm:pb-0">
-          {children}
-        </main>
+        {/* Workspace Shell: Modern Collapsible Sidebar + Main Content */}
+        <div className="relative z-10 flex-1 flex min-w-0">
+          <WorkspaceSidebar
+            mobileOpen={isMobileSidebarOpen}
+            onCloseMobile={() => setIsMobileSidebarOpen(false)}
+          />
+          <main className="flex-1 min-w-0 safe-pb sm:pb-0">
+            <ToolAccessGuard>{children}</ToolAccessGuard>
+          </main>
+        </div>
 
-        {/* Footer */}
-        <Footer />
+        {/* Footer — ONLY visible when signed OUT (clean workspace when logged in!) */}
+        <Show when="signed-out">
+          <Footer />
+        </Show>
 
         {/* Mobile Fixed Bottom Navigation Bar */}
         <React.Suspense fallback={null}>

@@ -179,3 +179,4 @@ export function generateGenreLyrics(
     lrcText: lrcLines.join('\n'),
   };
 }
+

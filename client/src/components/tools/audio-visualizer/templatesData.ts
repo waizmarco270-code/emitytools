@@ -215,3 +215,4 @@ export function deleteCustomTemplate(id: string): void {
   const updated = current.filter((t) => t.id !== id);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
 }
+

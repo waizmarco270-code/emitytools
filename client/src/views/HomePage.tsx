@@ -15,6 +15,7 @@ import {
   ArrowUpRight,
   ChevronDown,
   Cpu,
+  Crown,
 } from 'lucide-react';
 import { TOOLS, CATEGORIES } from '../data/toolsData';
 import { FAQ_DATA } from '../data/faqData';
@@ -53,8 +54,27 @@ export const HomePage: React.FC = () => {
     }
   };
 
+  const premiumTools = useMemo(
+    () =>
+      TOOLS.filter((t) =>
+        ['webcam-recorder', 'media-converter', 'background-remover', 'airdrop'].includes(t.slug)
+      ),
+    []
+  );
+
   const popularTools = useMemo(
-    () => TOOLS.filter((t) => t.isPopular || t.badge === 'Proprietary' || t.badge === 'New').slice(0, 8),
+    () =>
+      TOOLS.filter(
+        (t) =>
+          ![
+            'emityeditor',
+            'airdrop',
+            'noise-remover',
+            'audio-visualizer',
+            'stream-clip-generator',
+          ].includes(t.slug) &&
+          (t.isPopular || t.badge === 'Proprietary' || t.badge === 'New')
+      ).slice(0, 6),
     []
   );
   const previewFaqs = useMemo(() => FAQ_DATA.slice(0, 5), []);
@@ -79,15 +99,15 @@ export const HomePage: React.FC = () => {
             className="flex flex-col items-center"
           >
             {/* Pill tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs 2xl:text-sm text-text-secondary mb-6 backdrop-blur-md shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs 2xl:text-sm text-text-secondary mb-6 backdrop-blur-md shadow-sm flex-wrap justify-center">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>EmityTools Suite</span>
               <span className="text-text-muted">•</span>
-              <span className="text-white font-medium">13 Production Tools</span>
+              <span className="text-white font-medium">{TOOLS.length} Local Tools</span>
               <span className="text-text-muted">•</span>
-              <span className="text-violet-400 font-mono">EmityWave Studio</span>
+              <span className="text-rose-300 font-mono">EmityCam Studio</span>
               <span className="text-text-muted">•</span>
-              <span className="text-indigo-400 font-mono">WaizCipher Engine</span>
+              <span className="text-sky-400 font-mono">EmityDrop P2P</span>
             </div>
 
             {/* Headline */}
@@ -114,9 +134,14 @@ export const HomePage: React.FC = () => {
                   Explore All Tools
                 </Button>
               </Link>
-              <Link href="/about" className="w-full sm:w-auto">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto px-8">
-                  Discover EmityTools
+              <Link href="/premium" className="w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="w-full sm:w-auto px-8 border-amber-400/30 text-amber-300 hover:bg-amber-500/10"
+                  leftIcon={<Crown className="w-4 h-4 text-amber-400" />}
+                >
+                  Premium Suite
                 </Button>
               </Link>
             </div>
@@ -150,7 +175,7 @@ export const HomePage: React.FC = () => {
               {/* Quick tags below search */}
               <div className="mt-3 flex items-center justify-center flex-wrap gap-2 text-xs text-text-muted">
                 <span>Quick search:</span>
-                {['EmityWave Studio', 'WaizCipher', 'QR Scanner', 'PDF Toolkit', 'Invoice Generator'].map(
+                {['EmityDrop P2P', 'EmityClear AI', 'EmityWave Studio', 'PDF Toolkit', 'Invoice Generator'].map(
                   (tag) => (
                     <button
                       key={tag}
@@ -167,16 +192,50 @@ export const HomePage: React.FC = () => {
           </motion.div>
         </section>
 
-        {/* SECTION 3: POPULAR TOOLS */}
+        {/* SECTION 2.5: PREMIUM FLAGSHIP SUITE (SEPARATE FROM STANDARD TOOLS) */}
+        <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 2xl:px-12 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1720px] mx-auto border-t border-border/60">
+          <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-10 gap-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-amber-300 mb-2">
+                <Crown className="w-3.5 h-3.5 text-amber-400" />
+                <span>Flagship AI &amp; P2P Studios</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl 2xl:text-4xl font-bold tracking-tight text-white">
+                Premium Tools Suite
+              </h2>
+              <p className="text-sm text-text-secondary mt-1 max-w-xl">
+                Next-generation client-side studios — AirDrop P2P, AI Noise Removal, and Music Video engines — unlocked free with your account.
+              </p>
+            </div>
+            <Link href="/premium">
+              <Button variant="outline" size="sm" className="border-amber-400/30 text-amber-300 hover:bg-amber-500/10" rightIcon={<ArrowRight className="w-4 h-4" />}>
+                Open Premium Page
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {premiumTools.map((tool) => (
+              <ToolCard
+                key={tool.id}
+                tool={tool}
+                isFavorite={favorites.includes(tool.id)}
+                onToggleFavorite={handleToggleFavorite}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 3: STANDARD POPULAR TOOLS */}
         <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 2xl:px-12 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1720px] mx-auto border-t border-border/60">
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-10 gap-4">
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-text-muted mb-2">
                 <Sparkles className="w-3.5 h-3.5 text-white" />
-                <span>Curated Launch Utilities</span>
+                <span>Everyday Utilities</span>
               </div>
               <h2 className="text-2xl sm:text-3xl 2xl:text-4xl font-bold tracking-tight text-white">
-                Popular Tools
+                Essential Tools
               </h2>
               <p className="text-sm text-text-secondary mt-1 max-w-lg">
                 Engineered for speed, privacy, and frictionless everyday productivity.
@@ -184,7 +243,7 @@ export const HomePage: React.FC = () => {
             </div>
             <Link href="/tools">
               <Button variant="ghost" size="sm" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                View all 12 tools
+                View all {TOOLS.length} tools
               </Button>
             </Link>
           </div>
@@ -416,10 +475,15 @@ export const HomePage: React.FC = () => {
               </div>
 
               {/* Founder Profile Card Preview */}
-              <div className="p-6 2xl:p-8 rounded-2xl bg-surface border border-border flex flex-col justify-between">
+              <div className="p-6 2xl:p-8 rounded-2xl bg-surface border border-border flex flex-col justify-between shadow-lg">
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-14 h-14 2xl:w-16 2xl:h-16 rounded-2xl bg-white text-black font-extrabold text-xl 2xl:text-2xl flex items-center justify-center shadow-md">
-                    WM
+                  <div className="w-16 h-16 2xl:w-20 2xl:h-20 rounded-2xl overflow-hidden ring-2 ring-white/15 shrink-0 bg-black shadow-md">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/founder.jpg"
+                      alt="WaizMarco — Founder & Creator"
+                      className="w-full h-full object-cover object-top"
+                    />
                   </div>
                   <div>
                     <h3 className="text-base 2xl:text-lg font-bold text-white">WaizMarco</h3>

@@ -2,6 +2,12 @@ import { ToolMetadata, CategoryInfo } from '../types';
 
 export const CATEGORIES: CategoryInfo[] = [
   {
+    name: 'Premium',
+    slug: 'premium',
+    description: 'Flagship next-gen P2P & AI tools unlocked 100% free on EmityTools.',
+    iconName: 'Crown',
+  },
+  {
     name: 'Audio & Video',
     slug: 'audio-video',
     description: 'Transform music into video with real-time audio visualizers and social-ready layouts.',
@@ -47,6 +53,167 @@ export const CATEGORIES: CategoryInfo[] = [
 
 export const TOOLS: ToolMetadata[] = [
   {
+    id: 'webcam-recorder',
+    name: 'EmityCam Studio',
+    slug: 'webcam-recorder',
+    description: 'Pro webcam & wireless mobile-phone recorder with AI virtual backgrounds, face masks, teleprompter & MP3 export.',
+    longDescription: 'Studio-grade client-side webcam recorder with real-time on-device AI virtual backgrounds (DSLR blur, gradients, custom images, green screen key), AI face-tracking privacy masks (Blur, Pixelate, Censor Bar, Cyber Visor, Anonymous, Skull, Emoji), wireless P2P mobile phone camera bridge via QR code, teleprompter overlay, studio mic gain/noise suppression, and instant WebM/MP4 video or audio-only MP3/WAV export.',
+    category: 'Premium',
+    iconName: 'Video',
+    isPopular: true,
+    status: 'available',
+    badge: 'Live Studio',
+    colorTheme: {
+      primary: '#F43F5E',
+      badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+      iconClass: 'bg-rose-500/15 text-rose-400 border-rose-500/30 group-hover:bg-rose-500 group-hover:text-white',
+      borderHoverClass: 'hover:border-rose-500/40 hover:shadow-[0_0_35px_rgba(244,63,94,0.22)]',
+      glowGradient: 'from-rose-500/15 via-rose-500/5 to-transparent',
+    },
+    features: [
+      'Green-Screen Level Virtual Backgrounds (MediaPipe AI): DSLR Blur, Gradients, Solid, Custom Image & Chroma Key',
+      '8 Face-Tracking Privacy Masks: Blur, Pixelate, Censor Bar, Cyber Visor, Anonymous, Skull & Cool Emoji',
+      'Wireless Mobile Phone Webcam Bridge: Scan QR to stream your phone camera directly to PC over WebRTC P2P',
+      'Studio Audio & Creator Tools: Noise Suppression, Mic Gain (0–200%), Live Meter, Teleprompter & 3-2-1 Countdown',
+      'Multi-Format Export: Download WebM, MP4, or Audio-Only MP3 (320 kbps) / WAV with zero server uploads'
+    ],
+    privacyNote: '100% Client-side camera & AI processing. Video never leaves your browser.'
+  },
+  {
+    id: 'media-converter',
+    name: 'EmityConvert Studio',
+    slug: 'media-converter',
+    description: 'Smart target-size video compressor (20 MB Discord), universal MP4/WebM/GIF/MP3 converter & 1-click audio extractor.',
+    longDescription: 'All-in-one client-side FFmpeg media powerhouse. Shrink huge videos to exact target sizes (20 MB Discord, 10 MB Discord Free, 16 MB WhatsApp, 25 MB Email, or Custom MB) using an exact bitrate solver that preserves maximum visual quality, convert between MP4, WebM, MOV, crisp 2-pass animated GIFs, MP3 (up to 320 kbps), WAV, M4A, and OGG, and extract clean audio from any video in 1 click — zero uploads and zero ads.',
+    category: 'Premium',
+    iconName: 'Zap',
+    isPopular: true,
+    status: 'available',
+    badge: 'FFmpeg Pro',
+    colorTheme: {
+      primary: '#F97316',
+      badgeClass: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+      iconClass: 'bg-orange-500/15 text-orange-400 border-orange-500/30 group-hover:bg-orange-500 group-hover:text-black',
+      borderHoverClass: 'hover:border-orange-500/40 hover:shadow-[0_0_35px_rgba(249,115,22,0.22)]',
+      glowGradient: 'from-orange-500/15 via-orange-500/5 to-transparent',
+    },
+    features: [
+      'Smart Target-Size Compressor: Hit 20 MB Discord, 10 MB, 16 MB WhatsApp, 25 MB Email, or Custom MB with exact bitrate math',
+      '1-Click Audio Extractor: Pull MP3 (320 kbps), lossless WAV, M4A, or OGG straight out of any video',
+      'Universal Format Converter: MP4 ↔ WebM ↔ MOV ↔ crisp 2-pass GIF ↔ MP3 ↔ WAV ↔ M4A ↔ OGG',
+      'Fine-Tuning Controls: Resolution (1080p/720p/480p), FPS, Trim Start/End, Mute Audio & Volume Boost',
+      '100% Client-Side FFmpeg.wasm with Before/After size comparison & IndexedDB auto-save'
+    ],
+    privacyNote: '100% Client-side FFmpeg processing. Your videos and audio never leave your device.'
+  },
+  {
+    id: 'background-remover',
+    name: 'EmityBG Studio',
+    slug: 'background-remover',
+    description: 'On-device AI background remover & green-screen keyer with Erase/Restore brush, outlines & DSLR blur.',
+    longDescription: 'Privacy-first, 100% client-side AI background removal studio powered by on-device ONNX/WASM segmentation plus an instant 5ms Chroma/Color Key mode. Remove backgrounds from portraits, products, and thumbnails with zero uploads, fine-tune edges with Erase/Restore brushes, add YouTube thumbnail outlines, soft studio shadows, DSLR portrait blur, or custom backdrops, and export crisp transparent PNG/WebP.',
+    category: 'Premium',
+    iconName: 'Wand2',
+    isPopular: true,
+    status: 'available',
+    badge: 'AI Cutout',
+    colorTheme: {
+      primary: '#E879F9',
+      badgeClass: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
+      iconClass: 'bg-fuchsia-500/15 text-fuchsia-400 border-fuchsia-500/30 group-hover:bg-fuchsia-500 group-hover:text-white',
+      borderHoverClass: 'hover:border-fuchsia-500/40 hover:shadow-[0_0_35px_rgba(232,121,249,0.22)]',
+      glowGradient: 'from-fuchsia-500/15 via-fuchsia-500/5 to-transparent',
+    },
+    features: [
+      'On-Device AI Auto Cutout (@imgly/background-removal) — $0 API cost & zero server uploads',
+      'Instant 5ms Chroma / Solid Color-Key mode for green screens & product backdrops',
+      'Manual Erase & Restore Touch-Up Brush with Undo stack + Before/After Split Slider',
+      'Backdrop Replacer: Transparent, Solid Colors, Gradients, Custom Image & DSLR Portrait Blur',
+      'Creator FX: YouTube Thumbnail Outline Stroke, Soft Studio Drop Shadow & Clipboard Copy'
+    ],
+    privacyNote: '100% Client-side AI processing. Your photos never leave your device.'
+  },
+  {
+    id: 'universal-cropper',
+    name: 'EmityCrop Studio',
+    slug: 'universal-cropper',
+    description: 'Universal smooth cropper for Images, Animated GIFs & Videos with shape masks, rotation & zero-upload export.',
+    longDescription: 'Professional client-side universal cropping studio for PNG, JPG, WebP, SVG, animated GIFs, and MP4/WebM/MOV videos. Features an ultra-smooth 8-handle interactive canvas with snap-to-center guides, exact pixel coordinates, shape masks (Rectangle, Rounded, Circle, Oval, Squircle), composition grids, fine rotation & flips, Undo/Redo history, Ctrl+V clipboard paste, and FFmpeg.wasm powered animated GIF/MP4 export.',
+    category: 'Premium',
+    iconName: 'Scissors',
+    isPopular: true,
+    status: 'available',
+    badge: 'Universal',
+    colorTheme: {
+      primary: '#22D3EE',
+      badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+      iconClass: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30 group-hover:bg-cyan-400 group-hover:text-black',
+      borderHoverClass: 'hover:border-cyan-500/40 hover:shadow-[0_0_35px_rgba(34,211,238,0.22)]',
+      glowGradient: 'from-cyan-500/15 via-cyan-500/5 to-transparent',
+    },
+    features: [
+      'Crop Everything: Images (PNG/JPG/WebP/SVG), Animated GIFs & Videos (MP4/MOV/WebM)',
+      '8-Handle Smooth Canvas with Aspect Ratio Lock, Snap-to-Center Guides & Arrow Key Nudging',
+      'Shape Masks (Circle, Rounded, Ellipse, Squircle) with Transparent PNG/WebP Export',
+      'Rotate (±180°), Flip H/V, Composition Grids (Thirds/Golden), Undo/Redo & Ctrl+V Paste',
+      'True Client-Side FFmpeg.wasm Animated GIF & MP4 Cropping with Optional Video Trim'
+    ],
+    privacyNote: '100% Client-side processing. Your images, GIFs, and videos never leave your browser.'
+  },
+  {
+    id: 'emityeditor',
+    name: 'EmityEditor Studio',
+    slug: 'emityeditor',
+    description: 'Enhance video quality & color grading, apply 12+ viral social/gaming templates, and export HD clips locally.',
+    longDescription: 'All-in-one client-side video editor & enhancer. Choose from 12+ pre-made viral templates (Twitter/X Light & Dark, LinkedIn Pro, Gaming Split-Cam, Wait For It Hook, Podcast Card, Broadcast), boost 4K clarity & color grading with a live Before/After split slider, trim & speed-ramp gaming highlights, and export watermark-free videos in your browser.',
+    category: 'Premium',
+    iconName: 'Film',
+    isPopular: true,
+    status: 'available',
+    badge: 'Pro Editor',
+    colorTheme: {
+      primary: '#A3E635',
+      badgeClass: 'bg-lime-500/15 text-lime-300 border-lime-500/30',
+      iconClass: 'bg-lime-500/15 text-lime-400 border-lime-500/30 group-hover:bg-lime-500 group-hover:text-black',
+      borderHoverClass: 'hover:border-lime-500/40 hover:shadow-[0_0_35px_rgba(163,230,53,0.2)]',
+      glowGradient: 'from-lime-500/15 via-lime-500/5 to-transparent',
+    },
+    features: [
+      '12+ Pre-Made Video Templates: Twitter/X Light & Dark, LinkedIn Pro, Gaming Split-Cam, Podcast & Broadcast',
+      '4K Quality & Color Grading Enhancer with 7 Pro LUT Presets & Live Before/After Split Slider',
+      'Viral Gaming Tools: Trim, Speed Ramp (0.5x–1.5x), Dynamic Hype Zoom & Hormozi/MrBeast Captions',
+      'Auto-Saved Local Sessions (IndexedDB) + 1-Click Watermark-Free HD Video Export'
+    ],
+    privacyNote: '100% Client-side rendering. Your videos and edits never leave your browser.'
+  },
+  {
+    id: 'airdrop',
+    name: 'EmityDrop P2P',
+    slug: 'airdrop',
+    description: 'AirDrop-style encrypted P2P file, video & link sharing between devices with zero server uploads.',
+    longDescription: 'Lightning-fast, 100% client-side P2P AirDrop built on WebRTC DataChannels. Pair any phone, tablet, or computer via QR code or 6-digit PIN and beam unlimited-size files, photos, videos, and live clipboard links directly device-to-device with zero compression and end-to-end DTLS encryption.',
+    category: 'Premium',
+    iconName: 'Radio',
+    isPopular: true,
+    status: 'available',
+    badge: 'Premium',
+    colorTheme: {
+      primary: '#38BDF8',
+      badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+      iconClass: 'bg-sky-500/15 text-sky-400 border-sky-500/30 group-hover:bg-sky-500 group-hover:text-white',
+      borderHoverClass: 'hover:border-sky-500/40 hover:shadow-[0_0_35px_rgba(56,189,248,0.22)]',
+      glowGradient: 'from-sky-500/15 via-sky-500/5 to-transparent',
+    },
+    features: [
+      'Direct WebRTC P2P Tunnel: Zero server uploads, zero compression & unlimited file sizes',
+      '1-Second Pairing: Scan QR Code, enter 6-Digit Room PIN, or share invite link across Wi-Fi & 5G',
+      'Apple AirDrop-Style Radar & Accept/Decline Prompt with instant image thumbnail previews',
+      'Chunked High-Speed Flow Control (MB/s & ETA) + Optional Transfer PIN Lock',
+      'Universal Text & Link Beam + Received Media Preview Gallery with Save All'
+    ],
+    privacyNote: '100% Peer-to-Peer DTLS encrypted transfer. Your files never touch any server.'
+  },
+  {
     id: 'audio-visualizer',
     name: 'EmityWave Studio',
     slug: 'audio-visualizer',
@@ -73,6 +240,61 @@ export const TOOLS: ToolMetadata[] = [
       '100% Client-Side Full HD Video Export with synced stereo audio and zero cloud upload'
     ],
     privacyNote: '100% Client-side processing. Your audio tracks and artwork never leave your browser.'
+  },
+  {
+    id: 'stream-clip-generator',
+    name: 'EmityClips Studio',
+    slug: 'stream-clip-generator',
+    description: 'Transform live streams & gaming videos into viral 9:16 Shorts with custom streamer facecam & animated captions.',
+    longDescription: 'Next-generation AI stream clipping studio designed for gaming creators and streamers. Paste YouTube stream links or upload gameplay footage (GTA 6, Valorant, Fortnite), crop and position streamer facecam with split-screen or floating PiP layouts, auto-detect hype and screaming moments, add Hormozi-style animated captions, and export ready-to-post 9:16 vertical Shorts directly in your browser with zero server fees.',
+    category: 'Audio & Video',
+    iconName: 'Video',
+    isPopular: true,
+    status: 'available',
+    badge: 'Viral AI',
+    colorTheme: {
+      primary: '#F59E0B',
+      badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+      iconClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30 group-hover:bg-amber-500 group-hover:text-white',
+      borderHoverClass: 'hover:border-amber-500/40 hover:shadow-[0_0_35px_rgba(245,158,11,0.2)]',
+      glowGradient: 'from-amber-500/15 via-amber-500/5 to-transparent',
+    },
+    features: [
+      'Interactive Dual-Target Cropper: Position & resize Streamer Facecam and Gameplay boxes independently',
+      '4 Vertical 9:16 Layout Presets: Split-Classic, Floating PiP, Cinematic Center Crop, and Ambient Blur',
+      'Smart Clip Detection: Audio volume spike & screaming detection with customizable clip count (3, 5, 10) & duration (15s, 30s, 60s)',
+      'Dynamic Viral Animated Captions: Hormozi Bold, MrBeast Impact, and Neon Cyber with kinetic word bouncing',
+      'Streamer Branding Overlays: Custom handle tag, animated "● LIVE" badge, and top retention progress bar',
+      '100% Client-Side Local 60 FPS Export with zero watermarks and zero server fees'
+    ],
+    privacyNote: '100% Client-side processing. Your stream recordings and gameplay never leave your browser.'
+  },
+  {
+    id: 'noise-remover',
+    name: 'EmityClear AI',
+    slug: 'noise-remover',
+    description: 'Remove background noise, bells, screams, fan hum & echo from videos and audio 100% client-side.',
+    longDescription: 'Studio-grade AI & spectral background noise removal tool that runs completely in your browser. Isolate clean human conversation from piercing bells, sudden screams, traffic, AC hum, and hollow room echo. Features 1-click smart presets, interactive Noise Print learning, instant Original vs. Cleaned A/B video playback, and zero-loss MP4/WAV export.',
+    category: 'Audio & Video',
+    iconName: 'Mic',
+    isPopular: true,
+    status: 'available',
+    badge: 'AI Studio',
+    colorTheme: {
+      primary: '#10B981',
+      badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+      iconClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 group-hover:bg-emerald-500 group-hover:text-white',
+      borderHoverClass: 'hover:border-emerald-500/40 hover:shadow-[0_0_35px_rgba(16,185,129,0.2)]',
+      glowGradient: 'from-emerald-500/15 via-emerald-500/5 to-transparent',
+    },
+    features: [
+      'STFT Spectral Voice Isolation & Adaptive Noise Print Learning (Auto or Drag-to-Select)',
+      'Bell & Scream Suppressor: Targets piercing narrowband tones & sudden background bursts',
+      'Pro Customizer: De-Reverb, Low-Cut Rumble Filter, Smart Noise Gate, Clarity EQ & Auto-Leveler',
+      'Instant Synchronized A/B Video & Audio Preview (Original vs. Cleaned)',
+      '100% Client-Side Zero-Loss MP4 Video Audio-Swap (FFmpeg.wasm) & Lossless WAV Export'
+    ],
+    privacyNote: '100% Client-side processing. Your private conversations and videos never leave your device.'
   },
   {
     id: 'pdf-toolkit',
