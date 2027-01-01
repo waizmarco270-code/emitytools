@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { initializeFirestore, getFirestore, Firestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 
 // EmityTools Firebase Configuration (loaded from environment variables)
@@ -16,7 +16,18 @@ const firebaseConfig = {
 // Initialize Firebase (Singleton pattern to prevent re-initialization on HMR)
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
-export const db = getFirestore(app);
+// Force reliable HTTPS long-polling so mobile browsers (Safari/Chrome on Jio/Airtel/Wi-Fi)
+// never stall with "Failed to get document because the client is offline"
+let dbInstance: Firestore;
+try {
+  dbInstance = initializeFirestore(app, {
+    experimentalAutoDetectLongPolling: true,
+    experimentalForceLongPolling: true,
+  });
+} catch {
+  dbInstance = getFirestore(app);
+}
+
+export const db = dbInstance;
 export const auth = getAuth(app);
 export default app;
-

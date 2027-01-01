@@ -129,7 +129,31 @@ export class MobileCamBridge {
       throw new Error('Camera API unavailable. Please open this link in Chrome/Safari over HTTPS.');
     }
 
-    // 1. Call getUserMedia IMMEDIATELY inside user gesture with safe fallbacks
+    // 1. Call getUserMedia IMMEDIATELY inside user gesture AND fetch Firestore room in parallel for speed!
+    const roomRef = doc(db, 'emitycam_rooms', pin);
+    const fetchRoomWithRetry = async () => {
+      let lastErr: unknown = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const s = await getDoc(roomRef);
+          if (s.exists() && s.data()?.offer) return s;
+          if (attempt < 2) {
+            await new Promise((r) => setTimeout(r, 450));
+          } else {
+            return s;
+          }
+        } catch (err) {
+          lastErr = err;
+          if (attempt < 2) {
+            await new Promise((r) => setTimeout(r, 600));
+          }
+        }
+      }
+      throw lastErr || new Error('Could not reach database.');
+    };
+
+    const roomPromise = fetchRoomWithRetry();
+
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({
@@ -155,14 +179,15 @@ export class MobileCamBridge {
       onLocalPreview(stream);
     }
 
-    // 2. Fetch the PC room offer from Firestore
-    const roomRef = doc(db, 'emitycam_rooms', pin);
+    // 2. Await the parallel Firestore room lookup
     let snap;
     try {
-      snap = await getDoc(roomRef);
+      snap = await roomPromise;
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Firestore read failed';
-      throw new Error(`Database error: ${msg}`);
+      throw new Error(
+        `Database error: ${msg}. Check Firestore Database is created & Rules allow read/write.`
+      );
     }
 
     if (!snap.exists() || !snap.data()?.offer) {
