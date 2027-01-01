@@ -61,6 +61,7 @@ const WebcamRecorderInner: React.FC = () => {
   // If opened on phone with ?cam=PIN -> Mobile Wireless Camera Sender UI
   const [mobileFacing, setMobileFacing] = useState<'user' | 'environment'>('user');
   const [mobileStatus, setMobileStatus] = useState<'idle' | 'connecting' | 'streaming' | 'error'>('idle');
+  const [mobileErrorMsg, setMobileErrorMsg] = useState<string>('');
   const mobileVideoRef = useRef<HTMLVideoElement>(null);
   const mobileBridgeRef = useRef<MobileCamBridge | null>(null);
   const mobileStreamRef = useRef<MediaStream | null>(null);
@@ -786,6 +787,7 @@ const WebcamRecorderInner: React.FC = () => {
   if (mobilePinParam) {
     const startMobileStream = async (facing: 'user' | 'environment') => {
       setMobileStatus('connecting');
+      setMobileErrorMsg('');
       try {
         mobileStreamRef.current?.getTracks().forEach((t) => t.stop());
         if (!mobileBridgeRef.current) mobileBridgeRef.current = new MobileCamBridge();
@@ -794,32 +796,60 @@ const WebcamRecorderInner: React.FC = () => {
           facing,
           (st) => {
             if (st === 'streaming') setMobileStatus('streaming');
+          },
+          (previewStream) => {
+            mobileStreamRef.current = previewStream;
+            if (mobileVideoRef.current) {
+              mobileVideoRef.current.srcObject = previewStream;
+              mobileVideoRef.current.play().catch(() => {});
+            }
           }
         );
         mobileStreamRef.current = stream;
         if (mobileVideoRef.current) {
           mobileVideoRef.current.srcObject = stream;
-          await mobileVideoRef.current.play();
+          await mobileVideoRef.current.play().catch(() => {});
         }
         setMobileStatus('streaming');
-      } catch {
+      } catch (err) {
+        const msg =
+          err instanceof Error
+            ? err.message
+            : 'Could not connect to PC room. Check PIN or camera permission.';
         setMobileStatus('error');
-        error('Could not connect to PC room. Check PIN or HTTPS permission.');
+        setMobileErrorMsg(msg);
+        error(msg);
       }
     };
 
     return (
-      <div className="min-h-screen bg-[#080808] text-white p-5 flex flex-col items-center justify-center gap-5">
+      <div
+        data-allow-preview="true"
+        className="min-h-screen bg-[#080808] text-white p-5 flex flex-col items-center justify-center gap-5"
+      >
         <div className="text-center">
           <span className="text-xs font-mono text-rose-400 font-bold uppercase">
             EmityCam Wireless Sender
           </span>
           <h1 className="text-xl font-extrabold mt-1">Room PIN: {mobilePinParam}</h1>
+          <p className="text-xs text-text-muted mt-1">
+            {mobileStatus === 'streaming'
+              ? 'Live — streaming directly to your PC!'
+              : mobileStatus === 'connecting'
+              ? 'Requesting camera & connecting to PC...'
+              : 'Tap below to allow camera and stream to PC'}
+          </p>
         </div>
 
         <div className="w-full max-w-sm aspect-[3/4] rounded-3xl overflow-hidden bg-black border border-white/15 shadow-2xl">
           <video ref={mobileVideoRef} muted playsInline autoPlay className="w-full h-full object-cover" />
         </div>
+
+        {mobileErrorMsg && (
+          <div className="w-full max-w-sm p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-200 text-center">
+            {mobileErrorMsg}
+          </div>
+        )}
 
         <div className="flex gap-3">
           {mobileStatus !== 'streaming' ? (

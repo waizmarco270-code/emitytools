@@ -16,6 +16,7 @@ const RTC_CONFIG: RTCConfiguration = {
   iceServers: [
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'stun:stun1.l.google.com:19302' },
+    { urls: 'stun:stun2.l.google.com:19302' },
   ],
 };
 
@@ -30,6 +31,7 @@ export function generateCamPin(): string {
 export class MobileCamBridge {
   private pc: RTCPeerConnection | null = null;
   private roomId: string | null = null;
+  private isHost = false;
   private unsubs: Unsubscribe[] = [];
 
   /**
@@ -42,6 +44,7 @@ export class MobileCamBridge {
   ): Promise<void> {
     await this.cleanup();
     this.roomId = pin;
+    this.isHost = true;
     onStatus('waiting');
 
     this.pc = new RTCPeerConnection(RTC_CONFIG);
@@ -57,6 +60,10 @@ export class MobileCamBridge {
       if (event.streams && event.streams[0]) {
         onRemoteStream(event.streams[0]);
         onStatus('connected');
+      } else if (event.track) {
+        const fallbackStream = new MediaStream([event.track]);
+        onRemoteStream(fallbackStream);
+        onStatus('connected');
       }
     };
 
@@ -68,6 +75,7 @@ export class MobileCamBridge {
 
     this.pc.onconnectionstatechange = () => {
       const st = this.pc?.connectionState;
+      if (st === 'connected') onStatus('connected');
       if (st === 'disconnected' || st === 'failed' || st === 'closed') {
         onStatus('disconnected');
       }
@@ -85,7 +93,9 @@ export class MobileCamBridge {
       const data = snap.data();
       if (data?.answer && this.pc && !this.pc.currentRemoteDescription) {
         onStatus('connecting');
-        await this.pc.setRemoteDescription(new RTCSessionDescription(data.answer)).catch(() => {});
+        await this.pc
+          .setRemoteDescription(new RTCSessionDescription(data.answer))
+          .catch(() => {});
       }
     });
     this.unsubs.push(unsubRoom);
@@ -101,32 +111,65 @@ export class MobileCamBridge {
   }
 
   /**
-   * MOBILE SIDE: Capture phone camera & stream directly to the waiting PC
+   * MOBILE SIDE: Acquire camera immediately inside user gesture, then connect to PC room.
+   * Never deletes the PC's Firestore room on retry or camera flip!
    */
   public async startMobileSender(
     pin: string,
     facingMode: 'user' | 'environment',
-    onStatus: (status: string) => void
+    onStatus: (status: string) => void,
+    onLocalPreview?: (stream: MediaStream) => void
   ): Promise<MediaStream> {
     await this.cleanup();
     this.roomId = pin;
+    this.isHost = false;
     onStatus('connecting');
 
-    const roomRef = doc(db, 'emitycam_rooms', pin);
-    const snap = await getDoc(roomRef);
-    if (!snap.exists() || !snap.data()?.offer) {
-      throw new Error('Room PIN not found or expired');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error('Camera API unavailable. Please open this link in Chrome/Safari over HTTPS.');
     }
 
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        facingMode,
-        width: { ideal: 1280 },
-        height: { ideal: 720 },
-      },
-      audio: true,
-    });
+    // 1. Call getUserMedia IMMEDIATELY inside user gesture with safe fallbacks
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: true,
+      });
+    } catch {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode },
+          audio: true,
+        });
+      } catch {
+        // Last fallback: video-only (in case mic is busy or denied on phone)
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode },
+          audio: false,
+        });
+      }
+    }
 
+    if (onLocalPreview) {
+      onLocalPreview(stream);
+    }
+
+    // 2. Fetch the PC room offer from Firestore
+    const roomRef = doc(db, 'emitycam_rooms', pin);
+    let snap;
+    try {
+      snap = await getDoc(roomRef);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Firestore read failed';
+      throw new Error(`Database error: ${msg}`);
+    }
+
+    if (!snap.exists() || !snap.data()?.offer) {
+      throw new Error(`Room PIN ${pin} not found or expired. Refresh the QR code on your PC.`);
+    }
+
+    // 3. Negotiate WebRTC Answer + ICE candidates
     this.pc = new RTCPeerConnection(RTC_CONFIG);
     const offerCandidates = collection(roomRef, 'offerCandidates');
     const answerCandidates = collection(roomRef, 'answerCandidates');
@@ -147,10 +190,14 @@ export class MobileCamBridge {
       if (st === 'disconnected' || st === 'failed') onStatus('disconnected');
     };
 
-    await this.pc.setRemoteDescription(new RTCSessionDescription(snap.data().offer));
+    await this.pc.setRemoteDescription(new RTCSessionDescription(snap.data()!.offer));
     const answer = await this.pc.createAnswer();
     await this.pc.setLocalDescription(answer);
-    await setDoc(roomRef, { answer: { sdp: answer.sdp, type: answer.type } }, { merge: true });
+    await setDoc(
+      roomRef,
+      { answer: { sdp: answer.sdp, type: answer.type } },
+      { merge: true }
+    );
 
     const unsubCands = onSnapshot(offerCandidates, (s) => {
       s.docChanges().forEach((c) => {
@@ -188,13 +235,18 @@ export class MobileCamBridge {
       } catch {}
       this.pc = null;
     }
-    if (this.roomId) {
+    // ONLY the PC host deletes the signaling room — mobile retries/flips keep it alive!
+    if (this.isHost && this.roomId) {
       const id = this.roomId;
       this.roomId = null;
+      this.isHost = false;
       await this.clearSubcollections(id);
       try {
         await deleteDoc(doc(db, 'emitycam_rooms', id));
       } catch {}
+    } else {
+      this.roomId = null;
+      this.isHost = false;
     }
   }
 }
