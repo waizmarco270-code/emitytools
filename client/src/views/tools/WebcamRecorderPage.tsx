@@ -59,6 +59,9 @@ const WebcamRecorderInner: React.FC = () => {
   const { success, error, info } = useToast();
 
   // If opened on phone with ?cam=PIN -> Mobile Wireless Camera Sender UI
+  const [activeMobilePin, setActiveMobilePin] = useState<string>(mobilePinParam);
+  const [manualPinInput, setManualPinInput] = useState<string>(mobilePinParam);
+  const [showQrRescan, setShowQrRescan] = useState(false);
   const [mobileFacing, setMobileFacing] = useState<'user' | 'environment'>('user');
   const [mobileStatus, setMobileStatus] = useState<'idle' | 'connecting' | 'streaming' | 'error'>('idle');
   const [mobileErrorMsg, setMobileErrorMsg] = useState<string>('');
@@ -785,14 +788,27 @@ const WebcamRecorderInner: React.FC = () => {
   // MOBILE WIRELESS CAMERA SENDER VIEW (?cam=XXXXXX)
   // ========================================================
   if (mobilePinParam) {
-    const startMobileStream = async (facing: 'user' | 'environment') => {
+    const effectivePin = (activeMobilePin || mobilePinParam).replace(/\D/g, '').slice(0, 6);
+
+    const startMobileStream = async (facing: 'user' | 'environment', pinOverride?: string) => {
+      const targetPin = (pinOverride || effectivePin).replace(/\D/g, '');
+      if (targetPin.length !== 6) {
+        setMobileErrorMsg('Please enter a valid 6-digit PIN from your PC screen.');
+        setMobileStatus('error');
+        return;
+      }
+
+      setActiveMobilePin(targetPin);
+      setManualPinInput(targetPin);
       setMobileStatus('connecting');
       setMobileErrorMsg('');
+      setShowQrRescan(false);
+
       try {
         mobileStreamRef.current?.getTracks().forEach((t) => t.stop());
         if (!mobileBridgeRef.current) mobileBridgeRef.current = new MobileCamBridge();
         const stream = await mobileBridgeRef.current.startMobileSender(
-          mobilePinParam,
+          targetPin,
           facing,
           (st) => {
             if (st === 'streaming') setMobileStatus('streaming');
@@ -825,42 +841,50 @@ const WebcamRecorderInner: React.FC = () => {
     return (
       <div
         data-allow-preview="true"
-        className="min-h-screen bg-[#080808] text-white p-5 flex flex-col items-center justify-center gap-5"
+        className="min-h-screen bg-[#080808] text-white px-4 py-6 flex flex-col items-center justify-center gap-4"
       >
-        <div className="text-center">
-          <span className="text-xs font-mono text-rose-400 font-bold uppercase">
-            EmityCam Wireless Sender
-          </span>
-          <h1 className="text-xl font-extrabold mt-1">Room PIN: {mobilePinParam}</h1>
-          <p className="text-xs text-text-muted mt-1">
+        <div className="text-center flex flex-col items-center gap-1.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[11px] font-mono">
+            <span
+              className={`w-2 h-2 rounded-full ${
+                mobileStatus === 'streaming'
+                  ? 'bg-emerald-400 animate-pulse'
+                  : mobileStatus === 'connecting'
+                  ? 'bg-amber-400 animate-ping'
+                  : mobileStatus === 'error'
+                  ? 'bg-rose-500'
+                  : 'bg-sky-400'
+              }`}
+            />
+            <span className="uppercase font-bold tracking-wider">
+              {mobileStatus === 'streaming'
+                ? 'Live on PC'
+                : mobileStatus === 'connecting'
+                ? 'Connecting...'
+                : mobileStatus === 'error'
+                ? 'Connection Failed'
+                : 'Ready to Stream'}
+            </span>
+          </div>
+          <h1 className="text-2xl font-extrabold tracking-tight">
+            Room PIN: <span className="font-mono text-rose-400">{effectivePin}</span>
+          </h1>
+          <p className="text-xs text-text-muted max-w-xs">
             {mobileStatus === 'streaming'
-              ? 'Live — streaming directly to your PC!'
-              : mobileStatus === 'connecting'
-              ? 'Requesting camera & connecting to PC...'
-              : 'Tap below to allow camera and stream to PC'}
+              ? 'Your phone camera is streaming directly to EmityCam Studio on your PC.'
+              : 'Direct encrypted P2P webcam — zero video ever touches a server.'}
           </p>
         </div>
 
-        <div className="w-full max-w-sm aspect-[3/4] rounded-3xl overflow-hidden bg-black border border-white/15 shadow-2xl">
-          <video ref={mobileVideoRef} muted playsInline autoPlay className="w-full h-full object-cover" />
-        </div>
-
-        {mobileErrorMsg && (
-          <div className="w-full max-w-sm p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-200 text-center">
-            {mobileErrorMsg}
-          </div>
-        )}
-
-        <div className="flex gap-3">
-          {mobileStatus !== 'streaming' ? (
-            <button
-              type="button"
-              onClick={() => startMobileStream(mobileFacing)}
-              className="px-6 py-3 rounded-xl bg-rose-500 text-white font-extrabold text-sm shadow-lg"
-            >
-              {mobileStatus === 'connecting' ? 'Connecting...' : 'Start Streaming to PC'}
-            </button>
-          ) : (
+        <div className="w-full max-w-xs aspect-[3/4] rounded-3xl overflow-hidden bg-black border border-white/15 shadow-2xl relative">
+          <video
+            ref={mobileVideoRef}
+            muted
+            playsInline
+            autoPlay
+            className="w-full h-full object-cover"
+          />
+          {mobileStatus === 'streaming' && (
             <button
               type="button"
               onClick={() => {
@@ -868,11 +892,87 @@ const WebcamRecorderInner: React.FC = () => {
                 setMobileFacing(next);
                 startMobileStream(next);
               }}
-              className="px-5 py-3 rounded-xl bg-white text-black font-bold text-sm flex items-center gap-2"
+              className="absolute bottom-3 right-3 px-3.5 py-2 rounded-xl bg-black/75 backdrop-blur-md text-white border border-white/20 font-bold text-xs flex items-center gap-1.5"
             >
-              <RefreshCw className="w-4 h-4" />
-              <span>Flip Camera</span>
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Flip</span>
             </button>
+          )}
+        </div>
+
+        {mobileErrorMsg && (
+          <div className="w-full max-w-xs p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-200 text-center">
+            {mobileErrorMsg}
+          </div>
+        )}
+
+        {/* Primary Action */}
+        <div className="w-full max-w-xs flex flex-col gap-2.5">
+          {mobileStatus !== 'streaming' ? (
+            <button
+              type="button"
+              onClick={() => startMobileStream(mobileFacing)}
+              disabled={mobileStatus === 'connecting'}
+              className="w-full py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-400 disabled:opacity-60 text-white font-extrabold text-sm shadow-lg transition-all"
+            >
+              {mobileStatus === 'connecting'
+                ? 'Connecting Camera...'
+                : mobileStatus === 'error'
+                ? 'Retry Streaming'
+                : 'Start Streaming to PC'}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                mobileStreamRef.current?.getTracks().forEach((t) => t.stop());
+                mobileBridgeRef.current?.cleanup();
+                setMobileStatus('idle');
+              }}
+              className="w-full py-3 rounded-2xl bg-surface hover:bg-white/10 text-white border border-white/15 font-bold text-xs"
+            >
+              Disconnect Camera
+            </button>
+          )}
+
+          {/* Try with another 6-digit PIN */}
+          <div className="p-3 rounded-2xl bg-[#111214] border border-white/10 flex flex-col gap-2">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-text-muted font-semibold">
+              Try with PIN Code
+            </span>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                inputMode="numeric"
+                maxLength={6}
+                placeholder="6-digit PIN"
+                value={manualPinInput}
+                onChange={(e) => setManualPinInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                className="flex-1 px-3 py-2 rounded-xl bg-black border border-white/15 text-sm font-mono text-white tracking-widest text-center focus:outline-none focus:border-rose-400"
+              />
+              <button
+                type="button"
+                onClick={() => startMobileStream(mobileFacing, manualPinInput)}
+                className="px-4 py-2 rounded-xl bg-white text-black font-extrabold text-xs"
+              >
+                Connect
+              </button>
+            </div>
+          </div>
+
+          {/* Quick Re-scan / Return helper */}
+          <button
+            type="button"
+            onClick={() => setShowQrRescan((s) => !s)}
+            className="w-full py-2.5 rounded-xl bg-surface hover:bg-white/10 text-text-secondary hover:text-white border border-white/10 text-xs font-bold transition-colors"
+          >
+            {showQrRescan ? 'Hide QR Instructions' : 'Scan QR Again'}
+          </button>
+
+          {showQrRescan && (
+            <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-[11px] text-text-secondary text-center leading-relaxed">
+              Refresh the QR code on your PC (&ldquo;Connect Mobile Cam&rdquo;), then scan it with your phone&apos;s Camera app — or type the new 6-digit PIN above and tap <strong className="text-white">Connect</strong>.
+            </div>
           )}
         </div>
       </div>
